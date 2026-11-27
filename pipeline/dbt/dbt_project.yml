@@ -1,0 +1,22 @@
+name: sampaense
+version: "1.0.0"
+profile: sampaense
+config-version: 2
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Substring que identifica o clube no nome da equipa da FPB
+  # (o nome muda com o patrocinador: "Sampaense INSPECENTRO", ...).
+  clube: "Sampaense"
+
+models:
+  sampaense:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

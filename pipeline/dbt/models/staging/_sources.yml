@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: fpb
+    description: >
+      Camada raw escrita por pipeline/extract/fpb_boxscores.py. Tudo é lido
+      como texto (all_varchar) e convertido nos modelos de staging.
+      Os caminhos são relativos a pipeline/dbt, de onde o dbt corre.
+    tables:
+      - name: jogos
+        description: Um jogo terminado do clube por linha (da página da equipa na FPB).
+        meta:
+          external_location: "read_csv('../data/raw/jogos.csv', header = true, all_varchar = true)"
+
+      - name: boxscores
+        description: Um jogador por jogo, das duas equipas, tal como aparece na ficha de jogo da FPB.
+        meta:
+          external_location: "read_csv('../data/raw/boxscores/*.csv', header = true, all_varchar = true, union_by_name = true)"

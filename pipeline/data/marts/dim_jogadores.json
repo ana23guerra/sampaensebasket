@@ -1,0 +1,15 @@
+[
+	{"jogador_id":"125893","atleta_id":125893,"nome":"Diogo Gonçalves","numero_atual":8,"url_fpb":"https://www.fpb.pt/atletas/125893","primeiro_jogo":"2026-11-08","ultimo_jogo":"2026-11-21","jogos_disputados":3},
+	{"jogador_id":"225105","atleta_id":225105,"nome":"Nuno Barbosa","numero_atual":95,"url_fpb":"https://www.fpb.pt/atletas/225105","primeiro_jogo":"2026-10-03","ultimo_jogo":"2026-11-21","jogos_disputados":8},
+	{"jogador_id":"244169","atleta_id":244169,"nome":"Tiago Espada","numero_atual":3,"url_fpb":"https://www.fpb.pt/atletas/244169","primeiro_jogo":"2026-10-03","ultimo_jogo":"2026-11-21","jogos_disputados":8},
+	{"jogador_id":"253654","atleta_id":253654,"nome":"Pedro Abrantes","numero_atual":12,"url_fpb":"https://www.fpb.pt/atletas/253654","primeiro_jogo":"2026-10-03","ultimo_jogo":"2026-11-21","jogos_disputados":2},
+	{"jogador_id":"258127","atleta_id":258127,"nome":"Adam Nongo","numero_atual":9,"url_fpb":"https://www.fpb.pt/atletas/258127","primeiro_jogo":"2026-10-03","ultimo_jogo":"2026-10-18","jogos_disputados":3},
+	{"jogador_id":"262518","atleta_id":262518,"nome":"Markus Terry","numero_atual":2,"url_fpb":"https://www.fpb.pt/atletas/262518","primeiro_jogo":"2026-10-03","ultimo_jogo":"2026-11-21","jogos_disputados":8},
+	{"jogador_id":"274759","atleta_id":274759,"nome":"Afonso Silva","numero_atual":6,"url_fpb":"https://www.fpb.pt/atletas/274759","primeiro_jogo":"2026-10-03","ultimo_jogo":"2026-11-21","jogos_disputados":2},
+	{"jogador_id":"275016","atleta_id":275016,"nome":"Afonso Pereira","numero_atual":80,"url_fpb":"https://www.fpb.pt/atletas/275016","primeiro_jogo":"2026-10-03","ultimo_jogo":"2026-11-21","jogos_disputados":2},
+	{"jogador_id":"281740","atleta_id":281740,"nome":"Denilson Tavares","numero_atual":99,"url_fpb":"https://www.fpb.pt/atletas/281740","primeiro_jogo":"2026-10-03","ultimo_jogo":"2026-11-21","jogos_disputados":7},
+	{"jogador_id":"287638","atleta_id":287638,"nome":"Modou Mboup","numero_atual":14,"url_fpb":"https://www.fpb.pt/atletas/287638","primeiro_jogo":"2026-10-03","ultimo_jogo":"2026-11-21","jogos_disputados":8},
+	{"jogador_id":"291474","atleta_id":291474,"nome":"Mauro Tavares","numero_atual":7,"url_fpb":"https://www.fpb.pt/atletas/291474","primeiro_jogo":"2026-10-03","ultimo_jogo":"2026-11-21","jogos_disputados":8},
+	{"jogador_id":"322841","atleta_id":322841,"nome":"Demariontay Hall","numero_atual":5,"url_fpb":"https://www.fpb.pt/atletas/322841","primeiro_jogo":"2026-10-03","ultimo_jogo":"2026-11-21","jogos_disputados":8},
+	{"jogador_id":"323154","atleta_id":323154,"nome":"Hahlin Smith","numero_atual":13,"url_fpb":"https://www.fpb.pt/atletas/323154","primeiro_jogo":"2026-10-10","ultimo_jogo":"2026-11-21","jogos_disputados":7}
+]

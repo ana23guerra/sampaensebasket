@@ -30,3 +30,17 @@ jobs:
 
       - name: Validate estatisticas.json
         run: python .github/scripts/validar_estatisticas.py
+
+      - name: Install pipeline dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      # A ficha guardada tem 22 jogadores (12 + 10): cabeçalho + 22 linhas.
+      - name: Box score parser test
+        run: |
+          linhas=$(python pipeline/extract/fpb_boxscores.py --ficha test/fixtures/fpb-ficha-jogo.html | wc -l)
+          echo "linhas: $linhas"
+          test "$linhas" -eq 23
+
+      - name: dbt build on the committed raw data
+        working-directory: pipeline/dbt
+        run: dbt build --profiles-dir .

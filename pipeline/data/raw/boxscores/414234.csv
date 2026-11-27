@@ -1,0 +1,25 @@
+jogo_id,competicao,fase,ordem_equipa,equipa,numero,atleta_id,nome,titular,minutos,pontos,lancamentos_2,lancamentos_3,lances_livres,ressaltos_ofensivos,ressaltos_defensivos,ressaltos,assistencias,roubos,perdas_de_bola,desarmes,faltas_cometidas,faltas_sofridas,mais_menos,valorizacao
+414234,Campeonato da Proliga,Fase Regular 2,1,Sampaense INSPECENTRO,2,262518,Markus Terry,True,36:25,27,8/9,1/4,8/10,0,0,0,7,0,1,0,2,7,3,29.5
+414234,Campeonato da Proliga,Fase Regular 2,1,Sampaense INSPECENTRO,3,244169,Tiago Espada,True,31:01,12,0/1,4/6,0/0,1,1,2,3,2,2,0,2,0,6,13.5
+414234,Campeonato da Proliga,Fase Regular 2,1,Sampaense INSPECENTRO,5,322841,Demariontay Hall,True,30:51,19,7/10,0/0,5/14,3,6,9,3,0,2,0,3,7,7,20.5
+414234,Campeonato da Proliga,Fase Regular 2,1,Sampaense INSPECENTRO,6,274759,Afonso Silva,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414234,Campeonato da Proliga,Fase Regular 2,1,Sampaense INSPECENTRO,7,291474,Mauro Tavares,True,36:25,19,2/4,5/10,0/0,0,4,4,1,1,2,2,4,0,8,16
+414234,Campeonato da Proliga,Fase Regular 2,1,Sampaense INSPECENTRO,9,258127,Adam Nongo,False,03:03,0,0/0,0/0,0/0,0,0,0,0,0,0,0,1,0,-3,-0.5
+414234,Campeonato da Proliga,Fase Regular 2,1,Sampaense INSPECENTRO,12,253654,Pedro Abrantes,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414234,Campeonato da Proliga,Fase Regular 2,1,Sampaense INSPECENTRO,13,323154,Hahlin Smith,False,28:12,3,0/0,1/3,0/0,0,5,5,0,0,1,1,2,0,-5,5
+414234,Campeonato da Proliga,Fase Regular 2,1,Sampaense INSPECENTRO,14,287638,Modou Mboup,True,19:50,2,1/1,0/0,0/0,1,2,3,2,0,0,0,4,2,4,6.5
+414234,Campeonato da Proliga,Fase Regular 2,1,Sampaense INSPECENTRO,80,275016,Afonso Pereira,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414234,Campeonato da Proliga,Fase Regular 2,1,Sampaense INSPECENTRO,95,225105,Nuno Barbosa,False,02:16,3,0/0,1/1,0/0,0,0,0,0,0,0,0,0,0,1,3
+414234,Campeonato da Proliga,Fase Regular 2,1,Sampaense INSPECENTRO,99,281740,Denilson Tavares,False,11:57,0,0/0,0/0,0/2,0,1,1,1,0,1,0,4,1,4,-2.5
+414234,Campeonato da Proliga,Fase Regular 2,2,Sangalhos DC / CRB,0,240300,Samuel Lemos,False,00:56,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,-3,0
+414234,Campeonato da Proliga,Fase Regular 2,2,Sangalhos DC / CRB,3,315084,Akoi Akoi,True,38:20,21,6/12,1/3,6/6,1,5,6,1,2,1,0,1,3,-3,22.5
+414234,Campeonato da Proliga,Fase Regular 2,2,Sangalhos DC / CRB,4,206881,Diogo Rodrigues,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414234,Campeonato da Proliga,Fase Regular 2,2,Sangalhos DC / CRB,5,235010,João Cordeniz,False,05:36,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,-1,0
+414234,Campeonato da Proliga,Fase Regular 2,2,Sangalhos DC / CRB,6,205343,Luís Seco,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414234,Campeonato da Proliga,Fase Regular 2,2,Sangalhos DC / CRB,7,263043,António Mendes,True,16:01,8,2/5,0/0,4/6,0,2,2,1,0,0,0,3,3,0,6
+414234,Campeonato da Proliga,Fase Regular 2,2,Sangalhos DC / CRB,8,193456,Gonçalo Madureira,False,22:49,0,0/0,0/1,0/4,1,0,1,2,0,0,0,1,3,-8,-0.5
+414234,Campeonato da Proliga,Fase Regular 2,2,Sangalhos DC / CRB,10,164147,João Martinho,True,34:23,19,3/4,2/2,7/8,0,4,4,2,0,4,0,3,8,-3,21.5
+414234,Campeonato da Proliga,Fase Regular 2,2,Sangalhos DC / CRB,11,322155,Bernard Oghene,True,38:12,26,6/10,4/7,2/2,1,1,2,0,0,4,0,3,3,-5,17.5
+414234,Campeonato da Proliga,Fase Regular 2,2,Sangalhos DC / CRB,12,240144,Tiago Andrade,True,17:56,4,2/2,0/0,0/0,1,0,1,0,1,0,0,3,0,3,5
+414234,Campeonato da Proliga,Fase Regular 2,2,Sangalhos DC / CRB,13,279792,Francisco Miguel,False,25:47,2,1/1,0/3,0/2,3,4,7,3,1,1,0,3,2,-5,8
+414234,Campeonato da Proliga,Fase Regular 2,2,Sangalhos DC / CRB,55,184706,Luis Seabra,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0

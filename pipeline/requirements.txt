@@ -1,0 +1,9 @@
+# Dependências da pipeline de dados (workflow pipeline-dados).
+# Fixadas para todas as execuções usarem as mesmas versões; o Dependabot propõe atualizações.
+# O dbt 1.11 ainda não funciona em Python 3.15: usar Python 3.12 (como no workflow).
+dbt-core==1.11.17
+dbt-duckdb==1.11.1
+duckdb==2.0.1
+requests==2.34.2
+beautifulsoup4==4.15.0
+lxml==6.1.3

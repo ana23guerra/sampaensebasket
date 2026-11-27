@@ -1,0 +1,80 @@
+# Pipeline de dados: estatísticas individuais de cada jogador, jogo a jogo.
+#
+#   1. Extract  pipeline/extract/listar_jogos.js   lista os jogos da página da equipa na FPB
+#               pipeline/extract/fpb_boxscores.py  guarda o boxscore de cada jogo novo em
+#                                                  pipeline/data/raw (CSV, versionado no git)
+#   2. Transform  dbt + DuckDB (pipeline/dbt)      staging -> marts, com testes
+#   3. Export   pipeline/exportar.py               marts em pipeline/data/marts (JSON)
+#   4. Commit   só se os dados mudaram
+#
+# A camada raw é a fonte de verdade e vai crescendo um ficheiro por jogo; o DuckDB
+# é reconstruído do zero em cada execução (demora segundos), por isso não é guardado.
+name: Pipeline de dados
+
+on:
+  schedule:
+    - cron: "30 5 * * *" # todos os dias às 05:30 UTC
+  workflow_dispatch:      # botão "Run workflow" no separador Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline-dados
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "24"
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Extract - lista de jogos
+        run: node pipeline/extract/listar_jogos.js > "$RUNNER_TEMP/jogos.json"
+
+      # Se um jogo falhar, os outros são guardados na mesma; o passo final
+      # põe o workflow a vermelho para o GitHub enviar um email.
+      - name: Extract - boxscores
+        id: extrair
+        continue-on-error: true
+        run: python pipeline/extract/fpb_boxscores.py --jogos "$RUNNER_TEMP/jogos.json"
+
+      - name: Transform - dbt build (modelos + testes)
+        working-directory: pipeline/dbt
+        run: dbt build --profiles-dir .
+
+      - name: Export marts
+        run: python pipeline/exportar.py
+
+      - name: Commit and push if the data changed
+        run: |
+          git add pipeline/data
+          if git diff --cached --quiet; then
+            echo "Sem dados novos."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Pipeline de dados: boxscores ($(date -u +%Y-%m-%d))"
+          git pull --rebase
+          git push
+
+      - name: Fail if a game could not be extracted
+        if: steps.extrair.outcome == 'failure'
+        run: |
+          echo "::error::Houve jogos que não foi possível extrair (ver o passo 'Extract - boxscores')."
+          exit 1

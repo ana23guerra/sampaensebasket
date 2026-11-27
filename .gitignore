@@ -1,2 +1,14 @@
 .env
 __pycache__/
+socios-dados.csv
+
+# Pipeline de dados (dbt + DuckDB): a base de dados e os artefactos do dbt são reconstruídos em cada execução
+pipeline/dbt/*.duckdb
+pipeline/dbt/*.duckdb.wal
+pipeline/dbt/target/
+pipeline/dbt/logs/
+pipeline/dbt/dbt_packages/
+pipeline/dbt/.user.yml
+
+# Ambiente virtual Python local
+.venv/
