@@ -29,45 +29,19 @@ const DADOS = {
     { status: "terminado", data: "2026-09-27T00:00", adversario: "União de Leiria", casa: false, competicao: "V Torneio AB Coimbra", pontosCasa: 44, pontosFora: 94 }
   ],
 
-  // Plantel sénior masculino 2026/2027. Números e posições confirmados
-
-  // CAMPO "foto": caminho para a fotografia do jogador (ex.: "assets/jogadores/miguel-bastos.webp").
-
-  // dentro de assets/jogadores/ e escrever o caminho aqui.
-  // Ficha de cada jogador (abre ao clicar no cartão). Campos opcionais:
-  // nacionalidade, origem (de onde vem), ultimoClube, altura (ex.: "1,95 m"),
-  // Os que ficarem vazios aparecem como "Por confirmar".
-  // CAMPO "nomeStats": nome tal como aparece nas estatísticas da tugabasket
-  // (estatisticas.json), só quando é diferente de "nome".
-plantel: [
-
-  { numero: "2", nome: "Markus Terry", posicao: "Base", foto: "assets/jogadores/markus.webp", nacionalidade: "Americana", origem: "Johns Creek", ultimoClube: "Sampaense Basket", altura: "188cm" },
-
-  { numero: "3", nome: "Tiago Espada", posicao: "Base", foto: "assets/jogadores/espada.webp", nacionalidade: "Portuguesa", origem: "Figueira da Foz", ultimoClube: "Ginásio Clube Figueirense", altura: "178cm" },
-
-  { numero: "5", nome: "Tay Hall", nomeStats: "Demariontay Hall", posicao: "Poste", foto: "assets/jogadores/tay.webp", nacionalidade: "Americana", origem: "Atlanta", ultimoClube: "Sampaense Basket", altura: "195cm" },
-
-  { numero: "6", nome: "Afonso Silva", posicao: "Extremo-base", foto: "assets/jogadores/silva.webp", nacionalidade: "Portuguesa", origem: "Oliveira do Hospital", ultimoClube: "Sampaense Basket", altura: "180cm" },
-
-  { numero: "7", nome: "Mauro Tavares", posicao: "Extremo-base", foto: "assets/jogadores/mauro.webp", nacionalidade: "Portuguesa", origem: "Cabo Verde", ultimoClube: "Ginásio Clube Olhanense", altura: "185cm" },
-
-  { numero: "8", nome: "Diogo Gonçalves", posicao: "Extremo-Poste", capitao: true, foto: "assets/jogadores/diogo.webp", nacionalidade: "Portuguesa", origem: "Lisboa", ultimoClube: "Sampaense Basket", altura: "200cm" },
-
-  { numero: "9", nome: "Adam Nongo", posicao: "Poste", foto: "assets/jogadores/nongo.webp", nacionalidade: "Congolês", origem: "Congo", ultimoClube: "ABA", altura: "198cm" },
-
-  { numero: "11", nome: "Modou Mbop", nomeStats: "Modou Mboup", posicao: "Poste", foto: "assets/jogadores/modou.webp", nacionalidade: "Senegalês", origem: "Senegal", ultimoClube: "ABA", altura: "204cm" },
-
-  { numero: "12", nome: "Pedro Abrantes", posicao: "Extremo-base", foto: "assets/jogadores/pedro.webp", nacionalidade: "Portuguesa", origem: "Oliveira do Hospital", ultimoClube: "Sampaense Basket", altura: "175cm" },
-
-  { numero: "13", nome: "Jahlin Smith", nomeStats: "Hahlin Smith", posicao: "Extremo-Poste", foto: "assets/jogadores/jay.webp", nacionalidade: "Americana", origem: "Barnwell", ultimoClube: "Delta Gurjaani", altura: "201cm" },
-
-  { numero: "80", nome: "Afonso Pereira", posicao: "Base", foto: "assets/jogadores/pereira.webp", nacionalidade: "Portuguesa", origem: "Oliveira do Hospital", ultimoClube: "Sampaense Basket", altura: "178cm" },
-
-  { numero: "95", nome: "Nuno Barbosa", posicao: "Extremo", foto: "assets/jogadores/barbosa.webp", nacionalidade: "Portuguesa", origem: "Póvoa de Varzim", ultimoClube: "Clube Desportivo da Póvoa", altura: "184cm" },
-
-  { numero: "99", nome: "Denilson Tavares", posicao: "Base", foto: "assets/jogadores/denilson.webp", nacionalidade: "Portuguesa", origem: "Cabo Verde", ultimoClube: "Lusitânia Futebol Clube", altura: "188cm" }
-
-],
+  // PLANTEL: está em /plantel.json (um jogador por linha), não aqui.
+  // É lido pelo site (cartões, ficha, votação MVP) e pelo mvp.php, que só
+  // aceita votos em números que existam nesse ficheiro.
+  // Campos de cada jogador:
+  //   numero, nome, posicao (obrigatórios) · capitao: true (só o capitão)
+  //   foto: caminho da fotografia (ex.: "assets/jogadores/miguel-bastos.webp")
+  //   nacionalidade, origem (de onde vem), ultimoClube, altura (ex.: "1,95 m"):
+  //     opcionais; os que ficarem vazios aparecem como "Por confirmar".
+  //   fpbId: ID do jogador na FPB (o número em fpb.pt/atletas/<id>). Liga o
+  //     jogador às estatísticas da pipeline (pipeline/data/marts), que assim
+  //     não dependem de o nome estar escrito igual ao da ficha de jogo.
+  // Fica vazio até o ficheiro chegar (ver DADOS.plantelPronto no fim).
+  plantel: [],
   // Para já são placeholders visuais — quando tiveres fotos reais, troca o
   // bloco "marcador" na função criarFoto() de js/site.js por uma tag <img src="...">.
   galeria: [
@@ -297,3 +271,11 @@ noticias: [
     ],
   }
 };
+
+// Carrega o plantel uma vez. Quem precisa dele espera por esta promessa
+// (site.js, mvp.js) em vez de ler DADOS.plantel logo ao abrir a página.
+// Nunca falha: se o ficheiro não carregar, o plantel fica vazio.
+DADOS.plantelPronto = fetch('/plantel.json', { cache: 'no-cache' })
+  .then((r) => { if (!r.ok) throw new Error('Erro HTTP ' + r.status); return r.json(); })
+  .then((lista) => { DADOS.plantel = Array.isArray(lista) ? lista : []; return DADOS.plantel; })
+  .catch((erro) => { console.warn('Plantel indisponível:', erro); return DADOS.plantel; });

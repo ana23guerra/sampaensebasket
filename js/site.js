@@ -411,11 +411,10 @@ function criarAvatarJogador(j, classeExtra = '') {
   return `<div class="avatar ${classeExtra}">${iniciais(j.nome)}</div>`;
 }
 
-// Médias por jogo, geradas por api/player_scraping.py (estatisticas.json).
-// Chave: nome tal como aparece na tugabasket.
+// Médias por jogo da época atual, geradas pela pipeline dbt + DuckDB
+// (pipeline/data/marts/agg_jogador_epoca.json). Chave: ID da FPB (fpbId em dados.js).
 let ESTATISTICAS = {};
-const normNome = (n) => (n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-const estatisticasDe = (j) => ESTATISTICAS[normNome(j.nomeStats || j.nome)];
+const estatisticasDe = (j) => ESTATISTICAS[j.fpbId];
 const fmtMedia = (v) => (typeof v === 'number' ? v.toFixed(1) : '-');
 
 function criarMediasCartao(j) {
@@ -423,9 +422,9 @@ function criarMediasCartao(j) {
   if (!e) return '';
   return `
       <div class="medias">
-        <div><span>${fmtMedia(e.Pts)}</span><b>PTS</b></div>
-        <div><span>${fmtMedia(e.RT)}</span><b>RES</b></div>
-        <div><span>${fmtMedia(e.AS)}</span><b>AST</b></div>
+        <div><span>${fmtMedia(e.pontos_por_jogo)}</span><b>PTS</b></div>
+        <div><span>${fmtMedia(e.ressaltos_por_jogo)}</span><b>RES</b></div>
+        <div><span>${fmtMedia(e.assistencias_por_jogo)}</span><b>AST</b></div>
       </div>`;
 }
 
@@ -443,12 +442,18 @@ function criarCartaoJogador(j, i) {
 
 async function carregarEstatisticas() {
   try {
-    const resposta = await fetch('/estatisticas.json', { cache: 'no-store' });
+    const resposta = await fetch('/pipeline/data/marts/agg_jogador_epoca.json', { cache: 'no-store' });
     if (!resposta.ok) throw new Error('Erro HTTP ' + resposta.status);
-    const dados = await resposta.json();
+    const linhas = await resposta.json();
+    // Uma linha por jogador, época e competição: fica a época mais recente e,
+    // se o jogador tiver várias competições nessa época, a que tem mais jogos
+    // (o campeonato, em vez de uma taça).
+    const epocaAtual = linhas.reduce((max, l) => (l.epoca > max ? l.epoca : max), '');
     ESTATISTICAS = {};
-    for (const [nome, e] of Object.entries(dados.jogadores || {})) {
-      ESTATISTICAS[normNome(nome)] = e;
+    for (const l of linhas) {
+      if (l.epoca !== epocaAtual) continue;
+      const atual = ESTATISTICAS[l.jogador_id];
+      if (!atual || l.jogos > atual.jogos) ESTATISTICAS[l.jogador_id] = l;
     }
     renderizarPlantel(posicaoAtiva);
   } catch (erro) {
@@ -491,11 +496,13 @@ function filtrarPlantel(posicao, botao) {
   renderizarPlantel(posicao);
 }
 
-if (DADOS.plantel && DADOS.plantel.length) {
+// o plantel vem de /plantel.json (ver dados.js)
+DADOS.plantelPronto.then((plantel) => {
+  if (!plantel.length) return;
   montarFiltroPosicoes();
   renderizarPlantel();
   carregarEstatisticas();
-}
+});
 
 function abrirJogador(i) {
   const j = DADOS.plantel[i];
@@ -518,16 +525,16 @@ function abrirJogador(i) {
 
   const e = estatisticasDe(j);
   const medias = e ? [
-    ['Jogos', e.Jg],
-    ['Minutos', fmtMedia(e.Min)],
-    ['Pontos', fmtMedia(e.Pts)],
-    ['Ressaltos', fmtMedia(e.RT)],
-    ['Assistências', fmtMedia(e.AS)],
-    ['Roubos de bola', fmtMedia(e.RB)],
-    ['% 2 pontos', fmtMedia(e['%2P'])],
-    ['% 3 pontos', fmtMedia(e['%3P'])],
-    ['% Lances livres', fmtMedia(e['%TL'])],
-    ['Valorização', fmtMedia(e.VAL)]
+    ['Jogos', e.jogos],
+    ['Minutos', fmtMedia(e.minutos_por_jogo)],
+    ['Pontos', fmtMedia(e.pontos_por_jogo)],
+    ['Ressaltos', fmtMedia(e.ressaltos_por_jogo)],
+    ['Assistências', fmtMedia(e.assistencias_por_jogo)],
+    ['Roubos de bola', fmtMedia(e.roubos_por_jogo)],
+    ['% 2 pontos', fmtMedia(e.l2_pct)],
+    ['% 3 pontos', fmtMedia(e.l3_pct)],
+    ['% Lances livres', fmtMedia(e.ll_pct)],
+    ['Valorização', fmtMedia(e.valorizacao_por_jogo)]
   ] : [];
   $('modal-jogador-medias').innerHTML = medias.length ? `
     <h4>Médias por jogo</h4>

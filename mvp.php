@@ -32,10 +32,11 @@ $t = strtotime($jogo);
 if ($t > time() || $t < time() - DIAS_MAX * 86400)
   sair(['ok' => false, 'mensagem' => 'A votação deste jogo está fechada.'], 403);
 
-// só aceita números que existam no plantel do dados.js
-preg_match_all('/numero:\s*"(\d+)"/', @file_get_contents(__DIR__ . '/js/dados.js') ?: '', $m);
+// só aceita números que existam no plantel (plantel.json)
+$plantel = json_decode(@file_get_contents(__DIR__ . '/plantel.json') ?: '[]', true) ?: [];
+$numeros = array_map('strval', array_column($plantel, 'numero'));
 $jogador = $_POST['jogador'] ?? '';
-if (!in_array($jogador, $m[1], true)) sair(['ok' => false, 'mensagem' => 'Jogador inválido.'], 400);
+if (!in_array($jogador, $numeros, true)) sair(['ok' => false, 'mensagem' => 'Jogador inválido.'], 400);
 
 $cookie = 'mvp_' . $jogo;
 $ip = hash('sha256', SAL . ($_SERVER['REMOTE_ADDR'] ?? ''));

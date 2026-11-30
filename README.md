@@ -14,7 +14,7 @@ tempo real à FPB e a sites de notícias.
 | Início | Apresentação do clube e próximo jogo | `js/dados.js` + `/api/jogos` |
 | Jogos | Calendário e resultados da época | `/api/jogos`, que lê a página da equipa na FPB |
 | MVP do jogo | Votação no melhor jogador do último jogo | `/api/mvp` (Redis) |
-| Plantel | Jogadores, ficha individual e médias por jogo | `js/dados.js` + `estatisticas.json` |
+| Plantel | Jogadores, ficha individual e médias por jogo | `plantel.json` + `pipeline/data/marts/agg_jogador_epoca.json` |
 | História | Títulos, marcos e figuras do clube | `js/dados.js` |
 | Formação | Escalões de formação | `js/dados.js` |
 | Galeria / Arquivo | Fotos atuais e históricas do clube | `assets/galeria`, `assets/arquivo` |

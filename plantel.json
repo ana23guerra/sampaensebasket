@@ -1,0 +1,15 @@
+[
+  {"numero": "2", "nome": "Markus Terry", "fpbId": "262518", "posicao": "Base", "foto": "assets/jogadores/markus.webp", "nacionalidade": "Americana", "origem": "Johns Creek", "ultimoClube": "Sampaense Basket", "altura": "188cm"},
+  {"numero": "3", "nome": "Tiago Espada", "fpbId": "244169", "posicao": "Base", "foto": "assets/jogadores/espada.webp", "nacionalidade": "Portuguesa", "origem": "Figueira da Foz", "ultimoClube": "Ginásio Clube Figueirense", "altura": "178cm"},
+  {"numero": "5", "nome": "Tay Hall", "fpbId": "322841", "posicao": "Poste", "foto": "assets/jogadores/tay.webp", "nacionalidade": "Americana", "origem": "Atlanta", "ultimoClube": "Sampaense Basket", "altura": "195cm"},
+  {"numero": "6", "nome": "Afonso Silva", "fpbId": "274759", "posicao": "Extremo-base", "foto": "assets/jogadores/silva.webp", "nacionalidade": "Portuguesa", "origem": "Oliveira do Hospital", "ultimoClube": "Sampaense Basket", "altura": "180cm"},
+  {"numero": "7", "nome": "Mauro Tavares", "fpbId": "291474", "posicao": "Extremo-base", "foto": "assets/jogadores/mauro.webp", "nacionalidade": "Portuguesa", "origem": "Cabo Verde", "ultimoClube": "Ginásio Clube Olhanense", "altura": "185cm"},
+  {"numero": "8", "nome": "Diogo Gonçalves", "fpbId": "125893", "posicao": "Extremo-Poste", "capitao": true, "foto": "assets/jogadores/diogo.webp", "nacionalidade": "Portuguesa", "origem": "Lisboa", "ultimoClube": "Sampaense Basket", "altura": "200cm"},
+  {"numero": "9", "nome": "Adam Nongo", "fpbId": "258127", "posicao": "Poste", "foto": "assets/jogadores/nongo.webp", "nacionalidade": "Congolês", "origem": "Congo", "ultimoClube": "ABA", "altura": "198cm"},
+  {"numero": "11", "nome": "Modou Mbop", "fpbId": "287638", "posicao": "Poste", "foto": "assets/jogadores/modou.webp", "nacionalidade": "Senegalês", "origem": "Senegal", "ultimoClube": "ABA", "altura": "204cm"},
+  {"numero": "12", "nome": "Pedro Abrantes", "fpbId": "253654", "posicao": "Extremo-base", "foto": "assets/jogadores/pedro.webp", "nacionalidade": "Portuguesa", "origem": "Oliveira do Hospital", "ultimoClube": "Sampaense Basket", "altura": "175cm"},
+  {"numero": "13", "nome": "Jahlin Smith", "fpbId": "323154", "posicao": "Extremo-Poste", "foto": "assets/jogadores/jay.webp", "nacionalidade": "Americana", "origem": "Barnwell", "ultimoClube": "Delta Gurjaani", "altura": "201cm"},
+  {"numero": "80", "nome": "Afonso Pereira", "fpbId": "275016", "posicao": "Base", "foto": "assets/jogadores/pereira.webp", "nacionalidade": "Portuguesa", "origem": "Oliveira do Hospital", "ultimoClube": "Sampaense Basket", "altura": "178cm"},
+  {"numero": "95", "nome": "Nuno Barbosa", "fpbId": "225105", "posicao": "Extremo", "foto": "assets/jogadores/barbosa.webp", "nacionalidade": "Portuguesa", "origem": "Póvoa de Varzim", "ultimoClube": "Clube Desportivo da Póvoa", "altura": "184cm"},
+  {"numero": "99", "nome": "Denilson Tavares", "fpbId": "281740", "posicao": "Base", "foto": "assets/jogadores/denilson.webp", "nacionalidade": "Portuguesa", "origem": "Cabo Verde", "ultimoClube": "Lusitânia Futebol Clube", "altura": "188cm"}
+]
