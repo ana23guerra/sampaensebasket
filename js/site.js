@@ -4,10 +4,8 @@
    ====================================================================== */
 
 const $ = (id) => document.getElementById(id);
-const fmtData = (iso) => new Date(iso).toLocaleDateString('pt-PT', { day: '2-digit', month: 'short' }).replace('.', '');
 const fmtDataLonga = (iso) => new Date(iso).toLocaleDateString('pt-PT', { day: '2-digit', month: 'long', year: 'numeric' });
 const fmtHora = (iso) => new Date(iso).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
-const iniciais = (nome) => nome.split(' ').map(p => p[0]).slice(0, 2).join('');
 
 // ---- Cabeçalho / rodapé ----
 $('rodape-nome').textContent = DADOS.clube.nome + ' · ' + DADOS.clube.localidade;
@@ -370,53 +368,7 @@ atualizarJogosFPB();
 // Atualizar automaticamente a cada 20 minutos
 setInterval(atualizarJogosFPB, 20 * 60 * 1000);
 
-// ---- Imagens: se uma foto não carregar, tenta variações do nome (maiúsculas/minúsculas
-// na extensão e no nome) antes de mostrar o marcador. Resolve o caso típico de a foto
-// aparecer no computador mas não online (o servidor distingue .JPG de .jpg). ----
-function imgFalhou(img) {
-  const original = img.getAttribute('src') || '';
-  const m = original.match(/^(.*\/)?([^\/]*?)(\.[A-Za-z0-9]+)$/);
-  img._tentadas = img._tentadas || new Set([original]);
-  if (m) {
-    const pasta = m[1] || '';
-    const nome = m[2];
-    const exts = ['.jpg', '.JPG', '.jpeg', '.JPEG', '.png', '.PNG', '.webp', '.WEBP'];
-    const nomes = [...new Set([nome, nome.toLowerCase()])];
-    for (const n of nomes) {
-      for (const e of exts) {
-        const candidato = pasta + n + e;
-        if (!img._tentadas.has(candidato)) {
-          img._tentadas.add(candidato);
-          img.src = candidato;
-          return;
-        }
-      }
-    }
-  }
-  img.onerror = null;
-  if (img.dataset.fb === 'avatar') {
-    img.outerHTML = `<div class="avatar ${img.dataset.classe || ''}">${img.dataset.ini || ''}</div>`;
-  } else {
-    img.outerHTML = '<div class="marcador">Imagem indisponível</div>';
-  }
-}
-
 // ---- Plantel ----
-const DADO_VAZIO = '<span class="vazio">Por confirmar</span>';
-
-function criarAvatarJogador(j, classeExtra = '') {
-  if (j.foto) {
-    return `<img class="avatar ${classeExtra} avatar-foto" src="${j.foto}" alt="${escaparHTML(j.nome)}" width="300" height="300" loading="lazy" decoding="async" data-fb="avatar" data-classe="${classeExtra}" data-ini="${iniciais(j.nome)}" onerror="imgFalhou(this)">`;
-  }
-  return `<div class="avatar ${classeExtra}">${iniciais(j.nome)}</div>`;
-}
-
-// Médias por jogo da época atual, geradas pela pipeline dbt + DuckDB
-// (pipeline/data/marts/agg_jogador_epoca.json). Chave: ID da FPB (fpbId em dados.js).
-let ESTATISTICAS = {};
-const estatisticasDe = (j) => ESTATISTICAS[j.fpbId];
-const fmtMedia = (v) => (typeof v === 'number' ? v.toFixed(1) : '-');
-
 function criarMediasCartao(j) {
   const e = estatisticasDe(j);
   if (!e) return '';
@@ -440,26 +392,14 @@ function criarCartaoJogador(j, i) {
     </div>`;
 }
 
+// Médias da época (carregarMedias, em jogadores.js), guardadas por fpbId
+let ESTATISTICAS = {};
+const estatisticasDe = (j) => ESTATISTICAS[j.fpbId];
+
 async function carregarEstatisticas() {
-  try {
-    const resposta = await fetch('/pipeline/data/marts/agg_jogador_epoca.json', { cache: 'no-store' });
-    if (!resposta.ok) throw new Error('Erro HTTP ' + resposta.status);
-    const linhas = await resposta.json();
-    // Uma linha por jogador, época e competição: fica a época mais recente e,
-    // se o jogador tiver várias competições nessa época, a que tem mais jogos
-    // (o campeonato, em vez de uma taça).
-    const epocaAtual = linhas.reduce((max, l) => (l.epoca > max ? l.epoca : max), '');
-    ESTATISTICAS = {};
-    for (const l of linhas) {
-      if (l.epoca !== epocaAtual) continue;
-      const atual = ESTATISTICAS[l.jogador_id];
-      if (!atual || l.jogos > atual.jogos) ESTATISTICAS[l.jogador_id] = l;
-    }
-    renderizarPlantel(posicaoAtiva);
-  } catch (erro) {
-    // sem estatísticas os cartões continuam como estavam
-    console.warn('Estatísticas indisponíveis:', erro);
-  }
+  ESTATISTICAS = await carregarMedias();
+  // sem estatísticas os cartões continuam como estavam
+  if (Object.keys(ESTATISTICAS).length) renderizarPlantel(posicaoAtiva);
 }
 
 const ORDEM_POSICOES = ['Base', 'Extremo-Base', 'Extremo', 'Extremo-Poste', 'Poste'];
@@ -542,12 +482,32 @@ function abrirJogador(i) {
       <div><b>${rotulo}</b><span>${valor}</span></div>`).join('')}
     </div>` : '';
 
+  // jogo a jogo: chega depois (fetch); se entretanto abrirem outro jogador, ignora
+  const caixaJogos = $('modal-jogador-jogos');
+  caixaJogos.innerHTML = '';
+  caixaJogos.dataset.jogador = j.fpbId || '';
+  if (j.fpbId) {
+    carregarJogosJogador().then((mapa) => {
+      if (caixaJogos.dataset.jogador !== j.fpbId) return;
+      caixaJogos.innerHTML = criarJogosJogador(mapa[j.fpbId] || []);
+    });
+  }
+
+  $('modal-jogador-pagina').href = urlJogador(j);
   $('modal-jogador').classList.add('aberto');
 }
 
 function fecharJogador() {
   $('modal-jogador').classList.remove('aberto');
 }
+
+// fecha ao clicar fora do painel (no fundo escuro). Só se o clique também
+// começou fora: selecionar texto na ficha e largar o rato fora não fecha.
+let cliqueComecouFora = false;
+$('modal-jogador').addEventListener('mousedown', (e) => { cliqueComecouFora = e.target === e.currentTarget; });
+$('modal-jogador').addEventListener('click', (e) => {
+  if (cliqueComecouFora && e.target === e.currentTarget) fecharJogador();
+});
 
 // ---- Galeria / Arquivo ----
 function criarFoto(f, i, lista = 'galeria') {
@@ -722,16 +682,6 @@ document.addEventListener('keydown', (e) => {
 // NOTÍCIAS
 // ============================================================
 
-function escaparHTML(texto) {
-  if (texto === null || texto === undefined) return '';
-
-  return String(texto)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
 
 
 // ------------------------------------------------------------

@@ -750,6 +750,28 @@ section + section { border-top: 1px solid var(--linha); }
 .jogador-dados span { font-size: 15px; font-weight: 700; }
 .jogador-dados span.vazio { color: var(--texto-suave); font-weight: 500; font-style: italic; }
 
+/* Ficha do jogador: jogo a jogo */
+.grafico-pontos { display: block; width: 100%; height: auto; overflow: visible; }
+.grafico-pontos .eixo { stroke: var(--linha); stroke-width: 1; }
+.grafico-pontos .linha { fill: none; stroke: var(--verde); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.grafico-pontos .ponto { fill: var(--verde); stroke: var(--superficie); stroke-width: 2; }
+.grafico-pontos g:hover .ponto { r: 6; }
+.grafico-pontos text { font-size: 12px; font-weight: 800; fill: var(--texto-suave); }
+.melhor-jogo { margin: 10px 0 0; font-size: 14px; }
+.melhor-jogo b { font-size: 11px; color: var(--texto-suave); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-right: 6px; }
+.melhor-jogo span { font-weight: 700; }
+.tabela-jogos-jogador-scroll { overflow-x: auto; }
+.tabela-jogos-jogador { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.tabela-jogos-jogador th {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--texto-suave); text-transform: uppercase;
+  text-align: right; padding: 0 0 6px 8px; border-bottom: 1px solid var(--linha);
+}
+.tabela-jogos-jogador td { text-align: right; padding: 7px 0 7px 8px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+.tabela-jogos-jogador th:nth-child(-n+3), .tabela-jogos-jogador td:nth-child(-n+3) { text-align: left; }
+.tabela-jogos-jogador th:first-child, .tabela-jogos-jogador td:first-child { padding-left: 0; }
+.tabela-jogos-jogador td.adversario { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+.pilula.mini { display: inline-flex; width: 20px; height: 20px; font-size: 11px; line-height: 1; vertical-align: middle; margin-right: 4px; }
+
 /* ---------- Formação: aba escondida ---------- */
 /* ---------- Formação: aba escondida ---------- */
 
@@ -1114,4 +1136,37 @@ nav#menu { margin-left: auto; }
 
 #arquivo .cabecalho-seccao p {
   font-style: italic;
+}
+/* ---------- Página de cada jogador (jogador.html?id=<número>) ---------- */
+#modal-jogador .ver-pagina {
+  display: inline-block; margin-top: 22px; font-size: 13px; font-weight: 800; color: var(--verde); text-decoration: none;
+}
+#modal-jogador .ver-pagina:hover { text-decoration: underline; }
+
+#jogador { padding: 32px 0 64px; }
+#jogador .wrap { max-width: 780px; }
+.voltar-plantel { display: inline-block; margin-bottom: 20px; font-size: 13px; font-weight: 800; color: var(--verde); text-decoration: none; }
+.voltar-plantel:hover { text-decoration: underline; }
+.jogador-estado { color: var(--texto-suave); margin: 24px 0; }
+.jogador-cabeca { display: flex; align-items: center; gap: 24px; margin-bottom: 28px; }
+.jogador-cabeca .avatar-grande { width: 140px; height: 140px; font-size: 42px; margin: 0; flex: none; object-fit: cover; }
+.jogador-cabeca .jogador-numero {
+  font-family: 'Anton', sans-serif; font-size: 48px; line-height: 1;
+  color: var(--verde-luz); -webkit-text-stroke: 1.5px var(--verde);
+}
+.jogador-cabeca h1 { font-size: clamp(26px, 5vw, 38px); margin: 4px 0 4px; line-height: 1.1; }
+.jogador-cabeca .jogador-posicao { margin: 0; font-size: 14px; font-weight: 800; color: var(--roxo); letter-spacing: 0.03em; }
+.jogador-fpb { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--texto-suave); }
+.jogador-fpb:hover { color: var(--verde); }
+.jogador-epoca-titulo { margin: 36px 0 0; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--amarelo); }
+.jogador-bloco h2 { margin: 28px 0 14px; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--roxo); }
+#jogador .jogador-dados { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.jogador-navegacao { display: flex; justify-content: space-between; gap: 16px; margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--linha); }
+.jogador-navegacao a { font-size: 13px; font-weight: 800; color: var(--verde); text-decoration: none; }
+.jogador-navegacao a:hover { text-decoration: underline; }
+@media (max-width: 520px) {
+  .jogador-cabeca { gap: 16px; }
+  .jogador-cabeca .avatar-grande { width: 96px; height: 96px; font-size: 30px; }
+  .jogador-cabeca .jogador-numero { font-size: 34px; }
+  .jogador-navegacao { flex-direction: column; }
 }

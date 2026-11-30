@@ -37,6 +37,14 @@
     "res": "REB", "médias por jogo": "Per-game averages", "minutos": "Minutes",
     "pontos": "Points", "ressaltos": "Rebounds", "assistências": "Assists", "roubos de bola": "Steals",
     "% 2 pontos": "2PT %", "% 3 pontos": "3PT %", "% lances livres": "FT %", "valorização": "Efficiency",
+    "pontos por jogo": "Points per game", "melhor jogo": "Best game", "últimos jogos": "Last games",
+    "adversário": "Opponent",
+    // página do jogador
+    "ver página completa →": "View full page →", "← plantel": "← Roster", "a carregar…": "Loading…",
+    "jogador não encontrado.": "Player not found.", "ver o plantel": "See the roster",
+    "perfil na fpb ↗": "FPB profile ↗", "ainda sem estatísticas nesta época.": "No stats yet this season.",
+    "totais da época": "Season totals", "jogos como titular": "Games started", "triplos": "3-pointers made",
+    "máximo de pontos": "Season high", "todos os jogos": "All games",
 
     // formação
     "horários da formação": "Youth training schedule",
@@ -138,6 +146,7 @@
     [/^(\d+) votos$/, '$1 votes'],
     [/^1º$/, '1st'], [/^2º$/, '2nd'], [/^3º$/, '3rd'],
     [/\(Capitão\)/, '(Captain)'],
+    [/^Época (\d{4}\/\d{2})$/, 'Season $1'],
     [/(\d+(?:[.,]\d+)?)\s*€\s*\/\s*ano/, '€$1/year'],
     [/^(\d{1,2}:\d{2})h$/, '$1']
   ];

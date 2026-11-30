@@ -1,5 +1,6 @@
-# Runs on every push to main and every pull request: tests the FPB parser
-# (api/jogos.js) and checks that the committed estatisticas.json is valid.
+# Runs on every push to main and every pull request: tests the FPB parsers
+# (api/jogos.js and the box score parser) and builds the dbt models and tests
+# on the committed raw data.
 name: CI
 
 on:
@@ -27,9 +28,6 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
-
-      - name: Validate estatisticas.json
-        run: python .github/scripts/validar_estatisticas.py
 
       - name: Install pipeline dependencies
         run: pip install -r pipeline/requirements.txt

@@ -1,5 +1,10 @@
 # CI/CD improvements to the statistics pipeline
 
+> **Retired (November 2026).** The tugabasket scraper, `estatisticas.json` and
+> the `atualizar-estatisticas` workflow described here were replaced by the
+> FPB box score pipeline in `pipeline/` (dbt + DuckDB, workflow
+> `pipeline-dados.yml`). This document is kept as a record of that setup.
+
 This document explains what changed in the automation that keeps
 `estatisticas.json` (player averages) up to date, and why each change was made.
 
