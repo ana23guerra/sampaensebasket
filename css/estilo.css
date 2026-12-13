@@ -1227,3 +1227,34 @@ nav#menu { margin-left: auto; }
 /* etiquetas pequenas e discretas, valores a sobressair */
 .placar-info div b { font-size: 10.5px; letter-spacing: 0.12em; color: var(--texto-suave); opacity: 0.75; margin-bottom: 2px; }
 .placar-info div span { font-weight: 600; font-size: 14px; }
+/* ===== MVP: mais limpo e harmonioso ===== */
+
+/* sem a data */
+.mvp-jogo span { display: none; }
+.mvp-jogo { margin: 12px 0 14px; }
+.mvp-jogo b { font-size: 15px; font-weight: 700; color: var(--tinta); }
+
+/* título mais discreto */
+.mvp-titulo { font-size: 18px; letter-spacing: 0.12em; }
+.mvp-titulo svg { width: 22px; height: 22px; }
+
+/* estado: sem pílula, só ponto + texto, e o "fecha em" ao lado mais suave */
+.mvp-pill, .mvp-pill.fechada, .mvp-pill.breve {
+  background: none; padding: 0; border-radius: 0;
+  font-size: 10.5px; letter-spacing: 0.14em;
+}
+.mvp-pill.aberta { color: var(--amarelo); }
+.mvp-fecha { font-size: 12px; color: var(--texto-suave); opacity: 0.8; }
+.mvp-estado { gap: 14px; }
+
+/* pódio: 1.º com o acento, restantes discretos, sem percentagens */
+.mvp-pod .mvp-pct { display: none; }
+.mvp-pod .mvp-lugar { font-size: 11px; letter-spacing: 0.12em; color: var(--texto-suave); }
+.mvp-pod b { font-size: 13px; font-weight: 600; }
+
+/* "já votaste" em creme e com visto */
+.mvp-obrigado { color: var(--texto-suave); font-weight: 600; font-size: 13px; }
+.mvp-obrigado::before { content: '✓  '; color: var(--amarelo); }
+
+/* mais respiro */
+.mvp-caixa { padding: 30px 32px; gap: 20px 40px; }
