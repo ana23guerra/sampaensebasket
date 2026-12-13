@@ -1127,3 +1127,6 @@ nav#menu { margin-left: auto; }
 #hero .linhas { z-index: 1; }
 #hero .hero-grid, #hero .wrap { position: relative; z-index: 2; }
 #hero h1 { margin-bottom: 28px; line-height: 1.06; }
+/* sem as linhas brancas do campo e sem a linha de divisão do MVP */
+#hero .linhas { display: none; }
+#hero, #mvp, #mvp + section { border-top: none; border-bottom: none; }
