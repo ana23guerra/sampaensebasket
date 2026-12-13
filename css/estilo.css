@@ -1115,3 +1115,15 @@ nav#menu { margin-left: auto; }
 #arquivo .cabecalho-seccao p {
   font-style: italic;
 }
+/* HERO: foto de fundo + espaço entre título e botões */
+#hero::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(12,36,24,0.90) 0%, rgba(12,36,24,0.55) 50%, rgba(12,36,24,0.25) 100%),
+    linear-gradient(180deg, rgba(12,36,24,0) 55%, rgba(12,36,24,1) 100%),
+    url('../assets/hero.webp') center 38% / cover no-repeat;
+}
+#hero .linhas { z-index: 1; }
+#hero .hero-grid, #hero .wrap { position: relative; z-index: 2; }
+#hero h1 { margin-bottom: 28px; line-height: 1.06; }
