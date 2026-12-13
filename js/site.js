@@ -98,7 +98,9 @@ function renderizarProximoJogo() {
   $('info-data').textContent = fmtDataLonga(proximoJogo.data);
   $('info-hora').textContent = fmtHora(proximoJogo.data) + 'h';
   $('info-local').textContent = proximoJogo.casa ? 'Casa' : 'Fora';
-  $('info-pavilhao').textContent = proximoJogo.casa ? 'Serafim Marques' : (proximoJogo.local || 'Por confirmar');
+  const pavilhao = proximoJogo.casa ? 'Serafim Marques' : (proximoJogo.local || '');
+  $('info-pavilhao').textContent = pavilhao;
+  $('info-pavilhao-caixa').style.display = pavilhao ? '' : 'none';
 
   const alvo = new Date(proximoJogo.data).getTime();
   const atualizarContagem = () => {
