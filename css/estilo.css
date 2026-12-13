@@ -1172,3 +1172,32 @@ nav#menu { margin-left: auto; }
 }
 :root { --amarelo: #D9CC55; }
 .btn-amarelo { color: #0C2418; }
+/* ===== PALETA ÚNICA: verde-escuro + preto + creme + 1 acento ===== */
+:root {
+  --amarelo: #D9CC55;          /* o único acento */
+  --roxo: var(--amarelo);      /* posições, datas das notícias, anos... */
+  --verde: var(--tinta);       /* datas, preços, médias: passam a creme */
+  --verde-escuro: var(--texto-suave);
+}
+
+/* onde o verde era FUNDO ou estado ativo */
+#filtro-posicao button.ativa { background: var(--amarelo); border-color: var(--amarelo); color: #0C2418; }
+.abas button.ativa { color: var(--amarelo); }
+.avatar { background: var(--verde-luz); }
+.foto .marcador,
+#lightbox .placeholder-grande,
+.noticia .capa { background: linear-gradient(160deg, #1A4230, #0C2418); }
+.tabela-formacao thead th { background: var(--verde-luz); color: var(--tinta); }
+.btn-jogos-toggle:hover { border-color: var(--amarelo); }
+.form-socio input:focus, .form-socio select:focus { outline-color: var(--amarelo); border-color: var(--amarelo); }
+.historia-linha { border-left-color: var(--amarelo); }
+
+/* jogos */
+.jogo-resultado.vitoria { color: var(--amarelo); }
+.jogo-equipas .tag { background: var(--verde-luz); color: var(--tinta); }
+
+/* MVP */
+.mvp-caixa::before { background: var(--amarelo); }
+.mvp-pill { color: var(--tinta); }
+.mvp-pill.aberta { color: var(--amarelo); }
+.mvp-obrigado { color: var(--tinta); }
