@@ -1142,7 +1142,8 @@ nav#menu { margin-left: auto; }
 
   .kicker { font-size: 11.5px; letter-spacing: 0.1em; }
   #hero h1 { font-size: 10.8vw; white-space: nowrap; margin-bottom: 22px; }
-  #hero h1 br { display: none; }
+  #hero h1 .quebra { display: block; }
+  @media (max-width: 860px) { #hero h1 .quebra { display: none; } }
 
   /* um botão principal + link */
   .botoes { flex-wrap: nowrap; gap: 20px; align-items: center; }
