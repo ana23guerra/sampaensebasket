@@ -1201,3 +1201,12 @@ nav#menu { margin-left: auto; }
 .mvp-pill { color: var(--tinta); }
 .mvp-pill.aberta { color: var(--amarelo); }
 .mvp-obrigado { color: var(--tinta); }
+
+/* título numa linha só no telemóvel */
+@media (max-width: 860px) {
+  #hero h1 { font-size: 10.8vw; white-space: nowrap; }
+  #hero h1 .quebra { display: none; }
+}
+@media (min-width: 861px) {
+  #hero h1 .quebra { display: block; }
+}
