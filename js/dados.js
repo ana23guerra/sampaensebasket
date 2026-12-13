@@ -59,7 +59,7 @@ plantel: [
 
   { numero: "12", nome: "Pedro Abrantes", posicao: "Extremo-base", foto: "assets/jogadores/pedro.webp", nacionalidade: "Portuguesa", origem: "Oliveira do Hospital", ultimoClube: "Sampaense Basket", altura: "175cm" },
 
-  { numero: "13", nome: "Jahlin Smith", nomeStats: "Hahlin Smith", posicao: "Extremo-Poste", foto: "assets/jogadores/jay.webp", nacionalidade: "Americana", origem: "Barnwell", ultimoClube: "Delta Gurjaani", altura: "201cm" },
+  { numero: "13", nome: "Latreavin Black", posicao: "Extremo-Poste", foto: "assets/jogadores/black.webp", nacionalidade: "Americana", origem: "Shreveport", ultimoClube: "AD Galomar", altura: " 199 cm" },
 
   { numero: "80", nome: "Afonso Pereira", posicao: "Base", foto: "assets/jogadores/pereira.webp", nacionalidade: "Portuguesa", origem: "Oliveira do Hospital", ultimoClube: "Sampaense Basket", altura: "178cm" },
 
