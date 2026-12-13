@@ -99,7 +99,9 @@
   }
 
   // ---- Desenhar o cartão ----
+  let ultimaChamada = 0;
   async function desenhar() {
+    const minha = ++ultimaChamada;
     const caixa = el('mvp-caixa');
     const jogo = jogoMaisRecente();
     const inicio = jogo ? new Date(jogo.data).getTime() : 0;
@@ -107,10 +109,12 @@
     const aberto = !!jogo && Date.now() < fim;
     const id = jogo ? jogo.data.slice(0, 10) : null;
     const votou = id ? lerVoto(id) : null;
+
     atual = { jogo, id, aberto, fim };
 
     let res = null;
     if (jogo && (votou || !aberto)) { try { res = await pedir(id); } catch (e) {} }
+    if (minha !== ultimaChamada) return; // entretanto houve um desenho mais recente
     const haVotos = !!(res && res.total);
 
     // 1) Sem votação para mostrar: "em breve"
