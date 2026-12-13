@@ -1170,3 +1170,5 @@ nav#menu { margin-left: auto; }
   .mvp-caixa { border-radius: 4px; }
   .mvp-caixa::before { background: var(--amarelo); }
 }
+:root { --amarelo: #D9CC55; }
+.btn-amarelo { color: #0C2418; }
