@@ -1210,3 +1210,20 @@ nav#menu { margin-left: auto; }
 @media (min-width: 861px) {
   #hero h1 .quebra { display: block; }
 }
+/* cartão do próximo jogo: mais limpo */
+.placar-topo {
+  border-bottom: 1px solid rgba(255,255,255,0.10);   /* sem tracejado */
+  color: var(--amarelo);                              /* título com o acento */
+  letter-spacing: 0.14em;
+}
+#contagem { border-top: 1px solid rgba(255,255,255,0.10); }
+
+/* VS discreto em vez de verde escuro */
+.vs { color: var(--texto-suave); font-size: 18px; opacity: 0.7; }
+
+/* escudos sem aro colorido */
+.escudo-mini { border: 1px solid rgba(255,255,255,0.15); }
+
+/* etiquetas pequenas e discretas, valores a sobressair */
+.placar-info div b { font-size: 10.5px; letter-spacing: 0.12em; color: var(--texto-suave); opacity: 0.75; margin-bottom: 2px; }
+.placar-info div span { font-weight: 600; font-size: 14px; }
