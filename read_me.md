@@ -35,7 +35,7 @@ secção do site:
 - `clube` → nome, morada, contactos, redes sociais
 - `jogos` → adiciona uma linha por jogo (`status: "agendado"` ou
   `"terminado"`)
-- `plantel` → um objeto por jogador (`numero`, `nome`, `posicao`, `foto`)
+- o plantel está à parte, em `plantel.json` (um jogador por linha)
 - `galeria` → legendas das fotos (por agora são placeholders visuais)
 - `noticias` → título, resumo e texto completo de cada notícia
 - `videoDestaque` → o `videoId` do YouTube para o vídeo em destaque
@@ -49,9 +49,9 @@ identificáveis obtidas sem autorização. O site já está preparado
 para as receberes:
 
 1. Coloca cada foto em `assets/jogadores/` (ver `LEIA-ME.txt` nessa pasta).
-2. Em `js/dados.js`, escreve o caminho no campo `foto` do jogador
-   correspondente, por exemplo `foto: "assets/jogadores/miguel-bastos.jpg"`.
-3. Enquanto o campo estiver vazio (`foto: ""`), o cartão do jogador
+2. Em `plantel.json`, escreve o caminho no campo `foto` do jogador
+   correspondente, por exemplo `"foto": "assets/jogadores/miguel-bastos.jpg"`.
+3. Enquanto o campo estiver vazio (`"foto": ""`), o cartão do jogador
    mostra um avatar circular com as iniciais, em vez da fotografia.
 
 ## Vídeo em destaque

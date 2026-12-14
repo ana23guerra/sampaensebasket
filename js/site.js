@@ -4,10 +4,8 @@
    ====================================================================== */
 
 const $ = (id) => document.getElementById(id);
-const fmtData = (iso) => new Date(iso).toLocaleDateString('pt-PT', { day: '2-digit', month: 'short' }).replace('.', '');
 const fmtDataLonga = (iso) => new Date(iso).toLocaleDateString('pt-PT', { day: '2-digit', month: 'long', year: 'numeric' });
 const fmtHora = (iso) => new Date(iso).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
-const iniciais = (nome) => nome.split(' ').map(p => p[0]).slice(0, 2).join('');
 
 // ---- Cabeçalho / rodapé ----
 $('rodape-nome').textContent = DADOS.clube.nome + ' · ' + DADOS.clube.localidade;
@@ -370,91 +368,38 @@ atualizarJogosFPB();
 // Atualizar automaticamente a cada 20 minutos
 setInterval(atualizarJogosFPB, 20 * 60 * 1000);
 
-// ---- Imagens: se uma foto não carregar, tenta variações do nome (maiúsculas/minúsculas
-// na extensão e no nome) antes de mostrar o marcador. Resolve o caso típico de a foto
-// aparecer no computador mas não online (o servidor distingue .JPG de .jpg). ----
-function imgFalhou(img) {
-  const original = img.getAttribute('src') || '';
-  const m = original.match(/^(.*\/)?([^\/]*?)(\.[A-Za-z0-9]+)$/);
-  img._tentadas = img._tentadas || new Set([original]);
-  if (m) {
-    const pasta = m[1] || '';
-    const nome = m[2];
-    const exts = ['.jpg', '.JPG', '.jpeg', '.JPEG', '.png', '.PNG', '.webp', '.WEBP'];
-    const nomes = [...new Set([nome, nome.toLowerCase()])];
-    for (const n of nomes) {
-      for (const e of exts) {
-        const candidato = pasta + n + e;
-        if (!img._tentadas.has(candidato)) {
-          img._tentadas.add(candidato);
-          img.src = candidato;
-          return;
-        }
-      }
-    }
-  }
-  img.onerror = null;
-  if (img.dataset.fb === 'avatar') {
-    img.outerHTML = `<div class="avatar ${img.dataset.classe || ''}">${img.dataset.ini || ''}</div>`;
-  } else {
-    img.outerHTML = '<div class="marcador">Imagem indisponível</div>';
-  }
-}
-
 // ---- Plantel ----
-const DADO_VAZIO = '<span class="vazio">Por confirmar</span>';
-
-function criarAvatarJogador(j, classeExtra = '') {
-  if (j.foto) {
-    return `<img class="avatar ${classeExtra} avatar-foto" src="${j.foto}" alt="${escaparHTML(j.nome)}" width="300" height="300" loading="lazy" decoding="async" data-fb="avatar" data-classe="${classeExtra}" data-ini="${iniciais(j.nome)}" onerror="imgFalhou(this)">`;
-  }
-  return `<div class="avatar ${classeExtra}">${iniciais(j.nome)}</div>`;
-}
-
-// Médias por jogo, geradas por api/player_scraping.py (estatisticas.json).
-// Chave: nome tal como aparece na tugabasket.
-let ESTATISTICAS = {};
-const normNome = (n) => (n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-const estatisticasDe = (j) => ESTATISTICAS[normNome(j.nomeStats || j.nome)];
-const fmtMedia = (v) => (typeof v === 'number' ? v.toFixed(1) : '-');
-
 function criarMediasCartao(j) {
   const e = estatisticasDe(j);
   if (!e) return '';
   return `
       <div class="medias">
-        <div><span>${fmtMedia(e.Pts)}</span><b>PTS</b></div>
-        <div><span>${fmtMedia(e.RT)}</span><b>RES</b></div>
-        <div><span>${fmtMedia(e.AS)}</span><b>AST</b></div>
+        <div><span>${fmtMedia(e.pontos_por_jogo)}</span><b>PTS</b></div>
+        <div><span>${fmtMedia(e.ressaltos_por_jogo)}</span><b>RES</b></div>
+        <div><span>${fmtMedia(e.assistencias_por_jogo)}</span><b>AST</b></div>
       </div>`;
 }
 
 function criarCartaoJogador(j, i) {
   return `
-    <div class="jogador" tabindex="0" role="button" onclick="abrirJogador(${i})" onkeydown="if(event.key==='Enter')abrirJogador(${i})">
+    <a class="jogador" href="${urlJogador(j)}">
       <div class="numero">${j.numero || '-'}</div>
       ${criarAvatarJogador(j)}
       <h3>${escaparHTML(j.nome)}${j.capitao ? ' (C)' : ''}</h3>
       <div class="posicao">${escaparHTML(j.posicao || '')}</div>
       ${criarMediasCartao(j)}
       <div class="ver-ficha">Ver ficha →</div>
-    </div>`;
+    </a>`;
 }
 
+// Médias da época (carregarMedias, em jogadores.js), guardadas por fpbId
+let ESTATISTICAS = {};
+const estatisticasDe = (j) => ESTATISTICAS[j.fpbId];
+
 async function carregarEstatisticas() {
-  try {
-    const resposta = await fetch('/estatisticas.json', { cache: 'no-store' });
-    if (!resposta.ok) throw new Error('Erro HTTP ' + resposta.status);
-    const dados = await resposta.json();
-    ESTATISTICAS = {};
-    for (const [nome, e] of Object.entries(dados.jogadores || {})) {
-      ESTATISTICAS[normNome(nome)] = e;
-    }
-    renderizarPlantel(posicaoAtiva);
-  } catch (erro) {
-    // sem estatísticas os cartões continuam como estavam
-    console.warn('Estatísticas indisponíveis:', erro);
-  }
+  ESTATISTICAS = await carregarMedias();
+  // sem estatísticas os cartões continuam como estavam
+  if (Object.keys(ESTATISTICAS).length) renderizarPlantel(posicaoAtiva);
 }
 
 const ORDEM_POSICOES = ['Base', 'Extremo-Base', 'Extremo', 'Extremo-Poste', 'Poste'];
@@ -491,56 +436,14 @@ function filtrarPlantel(posicao, botao) {
   renderizarPlantel(posicao);
 }
 
-if (DADOS.plantel && DADOS.plantel.length) {
+// o plantel vem de /plantel.json (ver dados.js)
+DADOS.plantelPronto.then((plantel) => {
+  if (!plantel.length) return;
   montarFiltroPosicoes();
   renderizarPlantel();
   carregarEstatisticas();
-}
+});
 
-function abrirJogador(i) {
-  const j = DADOS.plantel[i];
-  if (!j) return;
-
-  $('modal-jogador-avatar').innerHTML = criarAvatarJogador(j, 'avatar-grande');
-  $('modal-jogador-numero').textContent = j.numero || '-';
-  $('modal-jogador-nome').textContent = j.nome + (j.capitao ? ' (Capitão)' : '');
-  $('modal-jogador-posicao').textContent = j.posicao || '';
-
-  const campos = [
-    ['Nacionalidade', j.nacionalidade],
-    ['Naturalidade', j.origem],
-    ['Último clube', j.ultimoClube],
-    ['Altura', j.altura]
-  ];
-  $('modal-jogador-dados').innerHTML = campos.map(([rotulo, valor]) => `
-    <div><b>${rotulo}</b>${valor ? `<span>${escaparHTML(valor)}</span>` : DADO_VAZIO}</div>
-  `).join('');
-
-  const e = estatisticasDe(j);
-  const medias = e ? [
-    ['Jogos', e.Jg],
-    ['Minutos', fmtMedia(e.Min)],
-    ['Pontos', fmtMedia(e.Pts)],
-    ['Ressaltos', fmtMedia(e.RT)],
-    ['Assistências', fmtMedia(e.AS)],
-    ['Roubos de bola', fmtMedia(e.RB)],
-    ['% 2 pontos', fmtMedia(e['%2P'])],
-    ['% 3 pontos', fmtMedia(e['%3P'])],
-    ['% Lances livres', fmtMedia(e['%TL'])],
-    ['Valorização', fmtMedia(e.VAL)]
-  ] : [];
-  $('modal-jogador-medias').innerHTML = medias.length ? `
-    <h4>Médias por jogo</h4>
-    <div class="jogador-dados">${medias.map(([rotulo, valor]) => `
-      <div><b>${rotulo}</b><span>${valor}</span></div>`).join('')}
-    </div>` : '';
-
-  $('modal-jogador').classList.add('aberto');
-}
-
-function fecharJogador() {
-  $('modal-jogador').classList.remove('aberto');
-}
 
 // ---- Galeria / Arquivo ----
 function criarFoto(f, i, lista = 'galeria') {
@@ -708,23 +611,12 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     fecharLightbox();
     fecharNoticia();
-    fecharJogador();
   }
 });
 // ============================================================
 // NOTÍCIAS
 // ============================================================
 
-function escaparHTML(texto) {
-  if (texto === null || texto === undefined) return '';
-
-  return String(texto)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
 
 
 // ------------------------------------------------------------

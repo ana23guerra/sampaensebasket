@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_fpb__jogos
+    description: Jogos do clube, com tipos convertidos e resultado do ponto de vista do clube.
+    columns:
+      - name: jogo_id
+        data_tests: [unique, not_null]
+      - name: data
+        data_tests: [not_null]
+      - name: resultado
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["V", "D"]
+
+  - name: stg_fpb__boxscores
+    description: Boxscore da FPB com os lançamentos ("7/11") e os minutos ("31:60") convertidos em números.
+    columns:
+      - name: jogador_jogo_id
+        description: Chave da tabela (jogo_id-jogador_id).
+        data_tests: [unique, not_null]
+      - name: jogador_id
+        description: ID da FPB, ou "sem-id:nome@equipa" quando a ficha não tem link para o perfil.
+        data_tests: [not_null]
+      - name: atleta_id
+        description: ID da FPB (/atletas/<id>). Vazio quando a ficha não tem link para o perfil.
+      - name: jogo_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_fpb__jogos')
+                field: jogo_id
+      - name: segundos
+        data_tests: [not_null]

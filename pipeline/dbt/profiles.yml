@@ -1,0 +1,9 @@
+# O ficheiro DuckDB é reconstruído em cada execução a partir de data/raw
+# (está no .gitignore). Correr o dbt a partir de pipeline/dbt.
+sampaense:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'sampaense.duckdb') }}"
+      threads: 4

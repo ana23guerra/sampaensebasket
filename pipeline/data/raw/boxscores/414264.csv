@@ -1,0 +1,25 @@
+jogo_id,competicao,fase,ordem_equipa,equipa,numero,atleta_id,nome,titular,minutos,pontos,lancamentos_2,lancamentos_3,lances_livres,ressaltos_ofensivos,ressaltos_defensivos,ressaltos,assistencias,roubos,perdas_de_bola,desarmes,faltas_cometidas,faltas_sofridas,mais_menos,valorizacao
+414264,Campeonato da Proliga,Fase Regular 6,1,Sampaense INSPECENTRO,2,262518,Markus Terry,True,37:21,28,11/14,1/3,3/8,0,3,3,3,1,4,1,1,6,10,24.5
+414264,Campeonato da Proliga,Fase Regular 6,1,Sampaense INSPECENTRO,3,244169,Tiago Espada,False,13:59,2,1/1,0/1,0/0,0,0,0,1,0,1,0,2,0,-11,0
+414264,Campeonato da Proliga,Fase Regular 6,1,Sampaense INSPECENTRO,5,322841,Demariontay Hall,True,35:58,19,7/12,0/2,5/11,1,10,11,0,1,3,1,4,7,7,18
+414264,Campeonato da Proliga,Fase Regular 6,1,Sampaense INSPECENTRO,6,274759,Afonso Silva,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414264,Campeonato da Proliga,Fase Regular 6,1,Sampaense INSPECENTRO,7,291474,Mauro Tavares,True,29:41,8,1/2,2/5,0/0,0,5,5,2,2,2,0,1,0,4,10.5
+414264,Campeonato da Proliga,Fase Regular 6,1,Sampaense INSPECENTRO,8,125893,Diogo Gonçalves,False,13:02,1,0/0,0/0,1/2,1,0,1,0,0,0,0,1,1,4,1.5
+414264,Campeonato da Proliga,Fase Regular 6,1,Sampaense INSPECENTRO,12,253654,Pedro Abrantes,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414264,Campeonato da Proliga,Fase Regular 6,1,Sampaense INSPECENTRO,13,323154,Hahlin Smith,True,33:36,7,2/4,1/5,0/0,0,6,6,1,0,0,1,3,1,13,8
+414264,Campeonato da Proliga,Fase Regular 6,1,Sampaense INSPECENTRO,14,287638,Modou Mboup,False,03:55,2,0/0,0/0,2/2,0,0,0,0,0,0,0,0,1,2,2.5
+414264,Campeonato da Proliga,Fase Regular 6,1,Sampaense INSPECENTRO,80,275016,Afonso Pereira,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414264,Campeonato da Proliga,Fase Regular 6,1,Sampaense INSPECENTRO,95,225105,Nuno Barbosa,False,06:27,2,1/1,0/1,0/0,0,2,2,0,0,1,0,0,1,-4,2.5
+414264,Campeonato da Proliga,Fase Regular 6,1,Sampaense INSPECENTRO,99,281740,Denilson Tavares,True,26:01,7,2/3,0/0,3/4,2,7,9,5,1,3,0,1,3,20,19
+414264,Campeonato da Proliga,Fase Regular 6,2,Clube Basket Queluz,0,203149,Krassimir Pereira,True,22:58,2,1/5,0/1,0/0,3,6,9,0,2,1,0,2,1,-19,8
+414264,Campeonato da Proliga,Fase Regular 6,2,Clube Basket Queluz,1,212835,João Ó,False,03:56,0,0/1,0/0,0/0,0,0,0,0,0,0,0,0,1,-2,-0.5
+414264,Campeonato da Proliga,Fase Regular 6,2,Clube Basket Queluz,3,194151,Miguel Carminé,False,16:59,17,4/6,3/6,0/0,1,3,4,1,0,0,0,1,1,14,17.5
+414264,Campeonato da Proliga,Fase Regular 6,2,Clube Basket Queluz,6,177142,Tomás Martins,False,23:48,8,3/3,0/0,2/2,1,3,4,2,1,1,0,1,1,13,14.5
+414264,Campeonato da Proliga,Fase Regular 6,2,Clube Basket Queluz,13,186747,David Silva,True,21:18,0,0/3,0/1,0/0,2,0,2,2,1,2,0,4,3,-24,-0.5
+414264,Campeonato da Proliga,Fase Regular 6,2,Clube Basket Queluz,15,240157,Rodrigo Cristo,True,20:05,22,6/9,3/5,1/1,1,1,2,0,0,1,0,2,1,-12,18
+414264,Campeonato da Proliga,Fase Regular 6,2,Clube Basket Queluz,22,322766,Gus Goerzen,True,22:47,4,0/2,1/6,1/1,0,2,2,2,0,2,0,0,0,-18,-1
+414264,Campeonato da Proliga,Fase Regular 6,2,Clube Basket Queluz,30,324733,Marquis Ratcliff,False,24:02,6,3/10,0/6,0/2,3,2,5,1,2,0,0,2,3,-4,1
+414264,Campeonato da Proliga,Fase Regular 6,2,Clube Basket Queluz,31,235460,Bruno Garcia,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414264,Campeonato da Proliga,Fase Regular 6,2,Clube Basket Queluz,43,221531,Diogo Baptista,False,16:13,1,0/3,0/0,1/2,0,0,0,1,0,1,0,4,1,17,-4.5
+414264,Campeonato da Proliga,Fase Regular 6,2,Clube Basket Queluz,53,226394,Lamine Banora,True,16:47,4,2/5,0/0,0/0,1,4,5,2,0,0,0,4,0,-12,6.5
+414264,Campeonato da Proliga,Fase Regular 6,2,Clube Basket Queluz,66,206983,Afonso Candeias,False,11:07,3,0/0,1/1,0/0,0,0,0,0,0,0,0,0,0,2,3

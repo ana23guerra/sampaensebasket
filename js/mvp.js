@@ -101,7 +101,10 @@
   // ---- Desenhar o cartão ----
   let ultimaChamada = 0;
   async function desenhar() {
-    const minha = ++ultimaChamada;
+    const minha = ++ultimaChamada; // para ignorar desenhos que entretanto ficaram desatualizados
+    // o pódio e a janela de votação usam o plantel, que chega por fetch;
+    // a janela só abre pelo botão desenhado aqui, por isso também fica protegida
+    await DADOS.plantelPronto;
     const caixa = el('mvp-caixa');
     const jogo = jogoMaisRecente();
     const inicio = jogo ? new Date(jogo.data).getTime() : 0;

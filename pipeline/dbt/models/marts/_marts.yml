@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: fct_jogador_jogo
+    description: Estatísticas de cada jogador do Sampaense em cada jogo.
+    columns:
+      - name: jogador_jogo_id
+        data_tests: [unique, not_null]
+      - name: epoca
+        data_tests: [not_null]
+      - name: atleta_id
+        description: ID da FPB. Se faltar, o jogador fica com a chave "sem-id:nome@equipa".
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: minutos
+        data_tests:
+          - entre:
+              arguments:
+                min_value: 0
+                max_value: 60
+
+  - name: agg_jogador_epoca
+    description: Totais e médias por jogador do Sampaense, época e competição (só jogos em que entrou).
+
+  - name: dim_jogadores
+    description: Um jogador do Sampaense por linha, com o nome e o número mais recentes.
+    columns:
+      - name: jogador_id
+        data_tests: [unique, not_null]

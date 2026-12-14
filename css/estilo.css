@@ -710,8 +710,8 @@ section + section { border-top: 1px solid var(--linha); }
 #parceiros .cabecalho-seccao h2 { color: var(--papel); }
 #contactos { border-top: 1px solid rgba(128,128,128,0.3); }
 
-/* ---------- Plantel: cartões clicáveis + ficha do jogador ---------- */
-.jogador { cursor: pointer; transition: border-color 0.15s, transform 0.15s; }
+/* ---------- Plantel: cada cartão é uma ligação para a página do jogador ---------- */
+.jogador { display: block; color: inherit; text-decoration: none; cursor: pointer; transition: border-color 0.15s, transform 0.15s; }
 .jogador:hover { transform: translateY(-3px); }
 .jogador:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
 .jogador .ver-ficha { margin-top: 8px; font-size: 12px; font-weight: 800; color: var(--verde); }
@@ -721,34 +721,34 @@ section + section { border-top: 1px solid var(--linha); }
 }
 .jogador .medias span { display: block; font-family: 'Anton', sans-serif; font-size: 18px; line-height: 1.1; color: var(--verde); }
 .jogador .medias b { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.05em; color: var(--texto-suave); }
-.jogador-medias h4 { margin: 24px 0 12px; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--roxo); }
 
-#modal-jogador {
-  position: fixed; inset: 0; background: rgba(10,10,6,0.72); display: none;
-  align-items: center; justify-content: center; z-index: 100; padding: 24px;
-}
-#modal-jogador.aberto { display: flex; }
-#modal-jogador .painel {
-  background: var(--superficie); max-width: 460px; width: 100%; border-radius: 16px; padding: 28px;
-  max-height: 85vh; overflow-y: auto;
-}
-#modal-jogador button.fechar {
-  background: var(--verde-luz); border: none; color: var(--verde); font-weight: 800;
-  padding: 8px 16px; border-radius: 8px; cursor: pointer; float: right;
-}
-#modal-jogador .cabeca { display: flex; align-items: center; gap: 18px; margin: 8px 0 22px; clear: both; }
-#modal-jogador .avatar-grande { width: 96px; height: 96px; font-size: 30px; margin: 0; flex: none; object-fit: cover; }
-#modal-jogador .jogador-numero {
-  font-family: 'Anton', sans-serif; font-size: 34px; line-height: 1;
-  color: var(--verde-luz); -webkit-text-stroke: 1.5px var(--verde);
-}
-#modal-jogador h3 { font-size: 22px; margin: 4px 0 2px; }
-#modal-jogador .jogador-posicao { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--roxo); letter-spacing: 0.03em; min-height: 15px; }
 .jogador-dados { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
 .jogador-dados div { border-top: 1px solid var(--linha); padding-top: 10px; }
 .jogador-dados b { display: block; font-size: 11px; color: var(--texto-suave); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 3px; }
 .jogador-dados span { font-size: 15px; font-weight: 700; }
 .jogador-dados span.vazio { color: var(--texto-suave); font-weight: 500; font-style: italic; }
+
+/* Ficha do jogador: jogo a jogo */
+.grafico-pontos { display: block; width: 100%; height: auto; overflow: visible; }
+.grafico-pontos .eixo { stroke: var(--linha); stroke-width: 1; }
+.grafico-pontos .linha { fill: none; stroke: var(--verde); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.grafico-pontos .ponto { fill: var(--verde); stroke: var(--superficie); stroke-width: 2; }
+.grafico-pontos g:hover .ponto { r: 6; }
+.grafico-pontos text { font-size: 12px; font-weight: 800; fill: var(--texto-suave); }
+.melhor-jogo { margin: 10px 0 0; font-size: 14px; }
+.melhor-jogo b { font-size: 11px; color: var(--texto-suave); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-right: 6px; }
+.melhor-jogo span { font-weight: 700; }
+.tabela-jogos-jogador-scroll { overflow-x: auto; }
+.tabela-jogos-jogador { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.tabela-jogos-jogador th {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--texto-suave); text-transform: uppercase;
+  text-align: right; padding: 0 0 6px 8px; border-bottom: 1px solid var(--linha);
+}
+.tabela-jogos-jogador td { text-align: right; padding: 7px 0 7px 8px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+.tabela-jogos-jogador th:nth-child(-n+3), .tabela-jogos-jogador td:nth-child(-n+3) { text-align: left; }
+.tabela-jogos-jogador th:first-child, .tabela-jogos-jogador td:first-child { padding-left: 0; }
+.tabela-jogos-jogador td.adversario { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+.pilula.mini { display: inline-flex; width: 20px; height: 20px; font-size: 11px; line-height: 1; vertical-align: middle; margin-right: 4px; }
 
 /* ---------- Formação: aba escondida ---------- */
 /* ---------- Formação: aba escondida ---------- */
@@ -1115,146 +1115,102 @@ nav#menu { margin-left: auto; }
 #arquivo .cabecalho-seccao p {
   font-style: italic;
 }
-/* HERO: foto de fundo + espaço entre título e botões */
-#hero::before {
-  content: '';
-  position: absolute; inset: 0; z-index: 0;
-  background:
-    linear-gradient(90deg, rgba(12,36,24,0.90) 0%, rgba(12,36,24,0.55) 50%, rgba(12,36,24,0.25) 100%),
-    linear-gradient(180deg, rgba(12,36,24,0) 55%, rgba(12,36,24,1) 100%),
-    url('../assets/hero.webp') center 38% / cover no-repeat;
+/* ---------- Página de cada jogador (jogador.html?id=<número>) ---------- */
+
+#jogador { padding: 32px 0 64px; }
+#jogador .wrap { max-width: 1080px; }
+.voltar-plantel { display: inline-block; margin-bottom: 20px; font-size: 13px; font-weight: 800; color: var(--verde); text-decoration: none; }
+.voltar-plantel:hover { text-decoration: underline; }
+.jogador-estado { color: var(--texto-suave); margin: 24px 0; }
+.jogador-cabeca { display: flex; align-items: center; gap: 24px; margin-bottom: 28px; }
+.jogador-cabeca .avatar-grande { width: 140px; height: 140px; font-size: 42px; margin: 0; flex: none; object-fit: cover; }
+.jogador-cabeca .jogador-numero {
+  font-family: 'Anton', sans-serif; font-size: 48px; line-height: 1;
+  color: var(--verde-luz); -webkit-text-stroke: 1.5px var(--verde);
 }
-#hero .linhas { z-index: 1; }
-#hero .hero-grid, #hero .wrap { position: relative; z-index: 2; }
-#hero h1 { margin-bottom: 28px; line-height: 1.06; }
-/* sem as linhas brancas do campo e sem a linha de divisão do MVP */
-#hero .linhas { display: none; }
-#hero, #mvp, #mvp + section { border-top: none; border-bottom: none; }
-/* HERO — telemóvel */
+.jogador-cabeca h1 { font-size: clamp(26px, 5vw, 38px); margin: 4px 0 4px; line-height: 1.1; }
+.jogador-cabeca .jogador-posicao { margin: 0; font-size: 14px; font-weight: 800; color: var(--roxo); letter-spacing: 0.03em; }
+.jogador-fpb { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--texto-suave); }
+.jogador-fpb:hover { color: var(--verde); }
+.jogador-epoca-titulo { margin: 36px 0 0; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--amarelo); }
+.jogador-bloco h2 { margin: 28px 0 14px; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--roxo); }
+#jogador .jogador-dados { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.jogador-navegacao { display: flex; justify-content: space-between; gap: 16px; margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--linha); }
+.jogador-navegacao a { font-size: 13px; font-weight: 800; color: var(--verde); text-decoration: none; }
+.jogador-navegacao a:hover { text-decoration: underline; }
+@media (max-width: 520px) {
+  .jogador-cabeca { gap: 16px; }
+  .jogador-cabeca .avatar-grande { width: 96px; height: 96px; font-size: 30px; }
+  .jogador-cabeca .jogador-numero { font-size: 34px; }
+  .jogador-navegacao { flex-direction: column; }
+}
+
+/* Página do jogador: cabeçalho com abas, visão geral em duas colunas, aba de jogos */
+.jp-cabeca {
+  display: flex; align-items: center; gap: 28px; padding: 24px 28px; margin-bottom: 20px;
+  background: var(--superficie); border: 1px solid var(--linha); border-radius: 16px; overflow: hidden;
+}
+.jp-cabeca .avatar-grande { width: 150px; height: 150px; font-size: 44px; margin: 0; flex: none; object-fit: cover; border-radius: 12px; }
+.jp-cabeca-texto { flex: 1; min-width: 0; padding-bottom: 0; }
+.jp-nome { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.jp-nome h1 { font-size: clamp(26px, 4.5vw, 38px); margin: 0; line-height: 1.1; }
+.jp-etiqueta { background: var(--verde); color: #fff; font-weight: 800; font-size: 14px; padding: 4px 12px; border-radius: 999px; }
+.jp-cabeca .jogador-fpb { margin-top: 6px; }
+.jp-abas { display: inline-flex; margin-top: 18px; }
+
+.jp-grelha { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+/* "Últimos jogos" estica até ao fim da coluna da esquerda; os jogos repartem a altura */
+#jp-ultimos { display: flex; flex-direction: column; }
+#jp-ultimos .jp-cartao { flex: 1; display: flex; flex-direction: column; }
+#jp-ultimos .jp-lista-jogos { flex: 1; display: flex; flex-direction: column; }
+/* só estica quando há 5 jogos; com menos ficam com a altura normal */
+#jp-ultimos .jp-lista-jogos:has(> .jp-jogo:nth-child(5)) .jp-jogo { flex: 1; }
+.jp-coluna { display: grid; gap: 20px; min-width: 0; }
+.jp-cartao { background: var(--superficie); border: 1px solid var(--linha); border-radius: 16px; padding: 20px 22px; min-width: 0; }
+.jp-cartao-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.jp-cartao h2 { margin: 0; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--roxo); }
+.jp-sub { margin: -8px 0 14px; font-size: 12.5px; color: var(--texto-suave); }
+.jp-ver-todos { background: none; border: none; padding: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 800; color: var(--verde); }
+.jp-ver-todos:hover { text-decoration: underline; }
+
+.jp-stat { text-align: center; min-width: 0; }
+.jp-stat b { display: block; font-size: 18px; font-weight: 800; line-height: 1.2; overflow-wrap: break-word; }
+.jp-stat > span { display: block; margin-top: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--texto-suave); }
+.jp-stat .vazio { font-size: 13px; color: var(--texto-suave); font-weight: 500; font-style: italic; }
+.jp-ficha { display: flex; flex-wrap: wrap; justify-content: center; }
+.jp-ficha .jp-stat { flex: 0 0 33.333%; padding: 0 6px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
+.jp-quebra { flex-basis: 100%; height: 20px; } /* muda de linha depois da Altura */
+/* Nacionalidade e Naturalidade: cada uma com a largura do seu texto, o resto repartido */
+.jp-quebra ~ .jp-stat { flex: 1 1 auto; }
+.jp-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px 8px; }
+.jp-stats .jp-stat b { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 22px; color: var(--verde); }
+
+.jp-lista-jogos { list-style: none; margin: 0 -22px -20px; padding: 0; }
+.jp-jogo { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 12px 22px; border-top: 1px solid var(--linha); }
+.jp-jogo-info { min-width: 0; }
+.jp-jogo-data { display: block; font-size: 11.5px; color: var(--texto-suave); font-weight: 700; }
+.jp-jogo-adv { display: block; font-weight: 800; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jp-jogo-res { font-size: 13px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.jp-jogo-nums { display: grid; grid-template-columns: repeat(4, 34px); text-align: center; }
+.jp-jogo-nums span { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: var(--texto-suave); }
+.jp-jogo-nums b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.jp-tabela { margin-top: 18px; }
+
 @media (max-width: 860px) {
-  #hero { padding: 28px 0 32px; }
-
-  #hero::before {
-    background:
-      linear-gradient(180deg, rgba(12,36,24,0.80) 0%, rgba(12,36,24,0.60) 45%, rgba(12,36,24,0.96) 100%),
-      url('../assets/hero.webp') 35% center / cover no-repeat;
-  }
-
-  .kicker { font-size: 11.5px; letter-spacing: 0.1em; }
-  #hero h1 { font-size: 10.8vw; white-space: nowrap; margin-bottom: 22px; }
-  #hero h1 .quebra { display: block; }
-  @media (max-width: 860px) { #hero h1 .quebra { display: none; } }
-
-  /* um botão principal + link */
-  .botoes { flex-wrap: nowrap; gap: 20px; align-items: center; }
-  .btn { padding: 13px 20px; font-size: 14px; border-radius: 3px; }
-  .btn-contorno {
-    border: none; background: none; padding: 0;
-    text-decoration: underline; text-decoration-color: var(--amarelo);
-    text-decoration-thickness: 2px; text-underline-offset: 6px;
-  }
-
-  /* cartão do jogo mais compacto e duro */
-  .placar { border-radius: 4px; border-top: 3px solid var(--amarelo); padding: 18px 18px 16px; margin-top: 10px; }
-  .escudo-mini { width: 46px; height: 46px; }
-  .equipa span.nome { font-size: 12.5px; }
-  .placar-info { margin-top: 14px; gap: 12px 16px; }
-
-  /* contador sem caixas */
-  #contagem { gap: 0; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--linha); }
-  #contagem .bloco { background: none; border-radius: 0; padding: 0; }
-  #contagem .bloco b { font-size: 34px; color: #fff; font-weight: 400; }
-  #contagem .bloco span { color: var(--amarelo); font-size: 10px; letter-spacing: 0.1em; }
-
-  /* MVP a condizer */
-  .mvp-caixa { border-radius: 4px; }
-  .mvp-caixa::before { background: var(--amarelo); }
+  .jp-grelha { grid-template-columns: 1fr; }
 }
-:root { --amarelo: #D9CC55; }
-.btn-amarelo { color: #0C2418; }
-/* ===== PALETA ÚNICA: verde-escuro + preto + creme + 1 acento ===== */
-:root {
-  --amarelo: #D9CC55;          /* o único acento */
-  --roxo: var(--amarelo);      /* posições, datas das notícias, anos... */
-  --verde: var(--tinta);       /* datas, preços, médias: passam a creme */
-  --verde-escuro: var(--texto-suave);
+@media (max-width: 520px) {
+  .jp-cabeca { flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 16px; }
+  .jp-cabeca .avatar-grande { width: 96px; height: 96px; font-size: 30px; }
+  .jp-cartao { padding: 16px; }
+  .jp-ficha .jp-stat b { font-size: 15px; }
+  /* cada dado ocupa a largura do seu texto (o espaço que sobra é repartido),
+     para nomes como "Oliveira do Hospital" caberem numa linha */
+  .jp-ficha .jp-stat { flex: 1 1 auto; padding: 0 4px; }
+  .jp-ficha .jp-quebra { height: 16px; }
+  .jp-lista-jogos { margin: 0 -16px -16px; }
+  .jp-jogo { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; gap: 8px 12px; }
+  .jp-jogo-nums { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+  .jp-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .jp-stats .jp-stat b { font-size: 18px; }
 }
-
-/* onde o verde era FUNDO ou estado ativo */
-#filtro-posicao button.ativa { background: var(--amarelo); border-color: var(--amarelo); color: #0C2418; }
-.abas button.ativa { color: var(--amarelo); }
-.avatar { background: var(--verde-luz); }
-.foto .marcador,
-#lightbox .placeholder-grande,
-.noticia .capa { background: linear-gradient(160deg, #1A4230, #0C2418); }
-.tabela-formacao thead th { background: var(--verde-luz); color: var(--tinta); }
-.btn-jogos-toggle:hover { border-color: var(--amarelo); }
-.form-socio input:focus, .form-socio select:focus { outline-color: var(--amarelo); border-color: var(--amarelo); }
-.historia-linha { border-left-color: var(--amarelo); }
-
-/* jogos */
-.jogo-resultado.vitoria { color: var(--amarelo); }
-.jogo-equipas .tag { background: var(--verde-luz); color: var(--tinta); }
-
-/* MVP */
-.mvp-caixa::before { background: var(--amarelo); }
-.mvp-pill { color: var(--tinta); }
-.mvp-pill.aberta { color: var(--amarelo); }
-.mvp-obrigado { color: var(--tinta); }
-
-/* título numa linha só no telemóvel */
-@media (max-width: 860px) {
-  #hero h1 { font-size: 10.8vw; white-space: nowrap; }
-  #hero h1 .quebra { display: none; }
-}
-@media (min-width: 861px) {
-  #hero h1 .quebra { display: block; }
-}
-/* cartão do próximo jogo: mais limpo */
-.placar-topo {
-  border-bottom: 1px solid rgba(255,255,255,0.10);   /* sem tracejado */
-  color: var(--amarelo);                              /* título com o acento */
-  letter-spacing: 0.14em;
-}
-#contagem { border-top: 1px solid rgba(255,255,255,0.10); }
-
-/* VS discreto em vez de verde escuro */
-.vs { color: var(--texto-suave); font-size: 18px; opacity: 0.7; }
-
-/* escudos sem aro colorido */
-.escudo-mini { border: 1px solid rgba(255,255,255,0.15); }
-
-/* etiquetas pequenas e discretas, valores a sobressair */
-.placar-info div b { font-size: 10.5px; letter-spacing: 0.12em; color: var(--texto-suave); opacity: 0.75; margin-bottom: 2px; }
-.placar-info div span { font-weight: 600; font-size: 14px; }
-/* ===== MVP: mais limpo e harmonioso ===== */
-
-/* sem a data */
-.mvp-jogo span { display: none; }
-.mvp-jogo { margin: 12px 0 14px; }
-.mvp-jogo b { font-size: 15px; font-weight: 700; color: var(--tinta); }
-
-/* título mais discreto */
-.mvp-titulo { font-size: 18px; letter-spacing: 0.12em; }
-.mvp-titulo svg { width: 22px; height: 22px; }
-
-/* estado: sem pílula, só ponto + texto, e o "fecha em" ao lado mais suave */
-.mvp-pill, .mvp-pill.fechada, .mvp-pill.breve {
-  background: none; padding: 0; border-radius: 0;
-  font-size: 10.5px; letter-spacing: 0.14em;
-}
-.mvp-pill.aberta { color: var(--amarelo); }
-.mvp-fecha { font-size: 12px; color: var(--texto-suave); opacity: 0.8; }
-.mvp-estado { gap: 14px; }
-
-/* pódio: 1.º com o acento, restantes discretos, sem percentagens */
-.mvp-pod .mvp-pct { display: none; }
-.mvp-pod .mvp-lugar { font-size: 11px; letter-spacing: 0.12em; color: var(--texto-suave); }
-.mvp-pod b { font-size: 13px; font-weight: 600; }
-
-/* "já votaste" em creme e com visto */
-.mvp-obrigado { color: var(--texto-suave); font-weight: 600; font-size: 13px; }
-.mvp-obrigado::before { content: '✓  '; color: var(--amarelo); }
-
-/* mais respiro */
-.mvp-caixa { padding: 30px 32px; gap: 20px 40px; }
