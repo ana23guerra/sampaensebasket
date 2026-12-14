@@ -224,6 +224,6 @@ module.exports = async function handler(req, res) {
   }
 };
 
-// Usado por pipeline/extract/listar_jogos.js (pipeline de dados).
+// Usado por .github/scripts/verificar-jogo.js (workflow das estatísticas).
 module.exports.PAGINA_FPB = PAGINA_FPB;
 module.exports.processarJogos = processarJogos;

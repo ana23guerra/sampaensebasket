@@ -1,6 +1,5 @@
-# Runs on every push to main and every pull request: tests the FPB parsers
-# (api/jogos.js and the box score parser) and builds the dbt models and tests
-# on the committed raw data.
+# Runs on every push to main and every pull request: tests the FPB parser
+# (api/jogos.js) and checks that the committed estatisticas.json is valid.
 name: CI
 
 on:
@@ -29,16 +28,5 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install pipeline dependencies
-        run: pip install -r pipeline/requirements.txt
-
-      # A ficha guardada tem 22 jogadores (12 + 10): cabeçalho + 22 linhas.
-      - name: Box score parser test
-        run: |
-          linhas=$(python pipeline/extract/fpb_boxscores.py --ficha test/fixtures/fpb-ficha-jogo.html | wc -l)
-          echo "linhas: $linhas"
-          test "$linhas" -eq 23
-
-      - name: dbt build on the committed raw data
-        working-directory: pipeline/dbt
-        run: dbt build --profiles-dir .
+      - name: Validate estatisticas.json
+        run: python .github/scripts/validar_estatisticas.py

@@ -6,7 +6,7 @@ updates:
     schedule:
       interval: monthly
   - package-ecosystem: pip
-    directory: /pipeline
+    directory: /
     schedule:
       interval: monthly
   - package-ecosystem: npm
