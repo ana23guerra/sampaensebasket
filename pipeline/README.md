@@ -87,6 +87,9 @@ descarregar nada.
 
 ### 2. Transform (dbt + DuckDB)
 
+Explicação mais detalhada (porquê estas ferramentas, macros, testes, como
+acrescentar um modelo): [docs/arquitetura-dbt-duckdb.md](../docs/arquitetura-dbt-duckdb.md).
+
 O dbt lê os CSV diretamente com `read_csv` do DuckDB (definido em
 `models/staging/_sources.yml`), por isso não há passo de carregamento separado.
 A base de dados `sampaense.duckdb` é criada do zero em cada execução, em

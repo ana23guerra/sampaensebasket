@@ -12,3 +12,5 @@ pipeline/dbt/.user.yml
 
 # Ambiente virtual Python local
 .venv/
+.claude/
+
