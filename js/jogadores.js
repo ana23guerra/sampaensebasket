@@ -147,7 +147,7 @@ const pilulaResultado = (g) =>
 const lancamentos = (c, t) => (t ? `${c}/${t}` : '-');
 
 // Tabela de jogos, do mais recente para o mais antigo. "extra" acrescenta
-// minutos, lançamentos, roubos e +/- (página do jogador); sem ela é a versão
+// minutos, lançamentos, roubos, desarmes, perdas, faltas e +/- (página do jogador); sem ela é a versão
 // curta da ficha.
 function criarTabelaJogos(jogos, extra = false) {
   return `
@@ -156,7 +156,7 @@ function criarTabelaJogos(jogos, extra = false) {
         <thead><tr><th>Data</th><th>Adversário</th><th></th>
           ${extra ? '<th>MIN</th>' : ''}<th>PTS</th>
           ${extra ? '<th>2P</th><th>3P</th><th>LL</th>' : ''}
-          <th>RES</th><th>AST</th>${extra ? '<th>RB</th><th>+/-</th>' : ''}<th>VAL</th></tr></thead>
+          <th>RES</th><th>AST</th>${extra ? '<th>RB</th><th>DS</th><th>PB</th><th>FC</th><th>+/-</th>' : ''}<th>VAL</th></tr></thead>
         <tbody>${[...jogos].reverse().map((g) => `
           <tr>
             <td>${fmtDataJogo(g.data)}</td>
@@ -169,23 +169,11 @@ function criarTabelaJogos(jogos, extra = false) {
             <td>${lancamentos(g.ll_convertidos, g.ll_tentados)}</td>` : ''}
             <td>${g.ressaltos}</td>
             <td>${g.assistencias}</td>
-            ${extra ? `<td>${g.roubos}</td><td>${g.mais_menos > 0 ? '+' : ''}${g.mais_menos}</td>` : ''}
+            ${extra ? `<td>${g.roubos}</td><td>${g.desarmes}</td><td>${g.perdas_de_bola}</td><td>${g.faltas_cometidas}</td>
+            <td>${g.mais_menos > 0 ? '+' : ''}${g.mais_menos}</td>` : ''}
             <td>${fmtMedia(g.valorizacao)}</td>
           </tr>`).join('')}
         </tbody>
       </table>
     </div>`;
-}
-
-// Bloco da ficha (popup): gráfico, melhor jogo e últimos 5 jogos
-function criarJogosJogador(jogos) {
-  if (!jogos.length) return '';
-  const melhor = melhorJogo(jogos);
-  return `
-    <h4>Pontos por jogo</h4>
-    ${criarGraficoPontos(jogos)}
-    <p class="melhor-jogo"><b>Melhor jogo</b>
-      <span>${melhor.pontos} pts · ${escaparHTML(melhor.adversario)} · ${fmtDataJogo(melhor.data)}</span></p>
-    <h4>Últimos jogos</h4>
-    ${criarTabelaJogos(jogos.slice(-5))}`;
 }

@@ -45,6 +45,9 @@
     "perfil na fpb ↗": "FPB profile ↗", "ainda sem estatísticas nesta época.": "No stats yet this season.",
     "totais da época": "Season totals", "jogos como titular": "Games started", "triplos": "3-pointers made",
     "máximo de pontos": "Season high", "todos os jogos": "All games",
+    "visão geral": "Overview", "posição": "Position", "número": "Number", "ver todos →": "See all →",
+    "rb": "STL", "ds": "BLK", "pb": "TOV", "fc": "PF", "ll": "FT", "ll%": "FT%", "val": "EFF",
+    "máx. pts": "High", "2p": "2PT", "3p": "3PT",
 
     // formação
     "horários da formação": "Youth training schedule",
@@ -147,6 +150,8 @@
     [/^1º$/, '1st'], [/^2º$/, '2nd'], [/^3º$/, '3rd'],
     [/\(Capitão\)/, '(Captain)'],
     [/^Época (\d{4}\/\d{2})$/, 'Season $1'],
+    [/^1 jogo$/, '1 game'],
+    [/^(\d+) jogos$/, '$1 games'],
     [/(\d+(?:[.,]\d+)?)\s*€\s*\/\s*ano/, '€$1/year'],
     [/^(\d{1,2}:\d{2})h$/, '$1']
   ];

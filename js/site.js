@@ -382,14 +382,14 @@ function criarMediasCartao(j) {
 
 function criarCartaoJogador(j, i) {
   return `
-    <div class="jogador" tabindex="0" role="button" onclick="abrirJogador(${i})" onkeydown="if(event.key==='Enter')abrirJogador(${i})">
+    <a class="jogador" href="${urlJogador(j)}">
       <div class="numero">${j.numero || '-'}</div>
       ${criarAvatarJogador(j)}
       <h3>${escaparHTML(j.nome)}${j.capitao ? ' (C)' : ''}</h3>
       <div class="posicao">${escaparHTML(j.posicao || '')}</div>
       ${criarMediasCartao(j)}
       <div class="ver-ficha">Ver ficha →</div>
-    </div>`;
+    </a>`;
 }
 
 // Médias da época (carregarMedias, em jogadores.js), guardadas por fpbId
@@ -444,70 +444,6 @@ DADOS.plantelPronto.then((plantel) => {
   carregarEstatisticas();
 });
 
-function abrirJogador(i) {
-  const j = DADOS.plantel[i];
-  if (!j) return;
-
-  $('modal-jogador-avatar').innerHTML = criarAvatarJogador(j, 'avatar-grande');
-  $('modal-jogador-numero').textContent = j.numero || '-';
-  $('modal-jogador-nome').textContent = j.nome + (j.capitao ? ' (Capitão)' : '');
-  $('modal-jogador-posicao').textContent = j.posicao || '';
-
-  const campos = [
-    ['Nacionalidade', j.nacionalidade],
-    ['Naturalidade', j.origem],
-    ['Último clube', j.ultimoClube],
-    ['Altura', j.altura]
-  ];
-  $('modal-jogador-dados').innerHTML = campos.map(([rotulo, valor]) => `
-    <div><b>${rotulo}</b>${valor ? `<span>${escaparHTML(valor)}</span>` : DADO_VAZIO}</div>
-  `).join('');
-
-  const e = estatisticasDe(j);
-  const medias = e ? [
-    ['Jogos', e.jogos],
-    ['Minutos', fmtMedia(e.minutos_por_jogo)],
-    ['Pontos', fmtMedia(e.pontos_por_jogo)],
-    ['Ressaltos', fmtMedia(e.ressaltos_por_jogo)],
-    ['Assistências', fmtMedia(e.assistencias_por_jogo)],
-    ['Roubos de bola', fmtMedia(e.roubos_por_jogo)],
-    ['% 2 pontos', fmtMedia(e.l2_pct)],
-    ['% 3 pontos', fmtMedia(e.l3_pct)],
-    ['% Lances livres', fmtMedia(e.ll_pct)],
-    ['Valorização', fmtMedia(e.valorizacao_por_jogo)]
-  ] : [];
-  $('modal-jogador-medias').innerHTML = medias.length ? `
-    <h4>Médias por jogo</h4>
-    <div class="jogador-dados">${medias.map(([rotulo, valor]) => `
-      <div><b>${rotulo}</b><span>${valor}</span></div>`).join('')}
-    </div>` : '';
-
-  // jogo a jogo: chega depois (fetch); se entretanto abrirem outro jogador, ignora
-  const caixaJogos = $('modal-jogador-jogos');
-  caixaJogos.innerHTML = '';
-  caixaJogos.dataset.jogador = j.fpbId || '';
-  if (j.fpbId) {
-    carregarJogosJogador().then((mapa) => {
-      if (caixaJogos.dataset.jogador !== j.fpbId) return;
-      caixaJogos.innerHTML = criarJogosJogador(mapa[j.fpbId] || []);
-    });
-  }
-
-  $('modal-jogador-pagina').href = urlJogador(j);
-  $('modal-jogador').classList.add('aberto');
-}
-
-function fecharJogador() {
-  $('modal-jogador').classList.remove('aberto');
-}
-
-// fecha ao clicar fora do painel (no fundo escuro). Só se o clique também
-// começou fora: selecionar texto na ficha e largar o rato fora não fecha.
-let cliqueComecouFora = false;
-$('modal-jogador').addEventListener('mousedown', (e) => { cliqueComecouFora = e.target === e.currentTarget; });
-$('modal-jogador').addEventListener('click', (e) => {
-  if (cliqueComecouFora && e.target === e.currentTarget) fecharJogador();
-});
 
 // ---- Galeria / Arquivo ----
 function criarFoto(f, i, lista = 'galeria') {
@@ -675,7 +611,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     fecharLightbox();
     fecharNoticia();
-    fecharJogador();
   }
 });
 // ============================================================
