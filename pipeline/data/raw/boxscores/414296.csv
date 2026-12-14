@@ -1,0 +1,23 @@
+jogo_id,competicao,fase,ordem_equipa,equipa,numero,atleta_id,nome,titular,minutos,pontos,lancamentos_2,lancamentos_3,lances_livres,ressaltos_ofensivos,ressaltos_defensivos,ressaltos,assistencias,roubos,perdas_de_bola,desarmes,faltas_cometidas,faltas_sofridas,mais_menos,valorizacao
+414296,Campeonato da Proliga,Fase Regular 10,1,Basquete Barcelos SANCAR,0,268655,Philipe Oliveira,True,21:15,0,0/2,0/1,0/0,1,2,3,1,1,1,0,3,0,-10,0
+414296,Campeonato da Proliga,Fase Regular 10,1,Basquete Barcelos SANCAR,1,224869,João Malheiro,True,31:50,5,2/3,0/4,1/2,2,9,11,4,0,2,0,3,3,20,13
+414296,Campeonato da Proliga,Fase Regular 10,1,Basquete Barcelos SANCAR,3,245055,Yuri Nascimento,False,00:59,0,0/0,0/0,0/0,0,0,0,0,0,1,0,0,0,-2,-1
+414296,Campeonato da Proliga,Fase Regular 10,1,Basquete Barcelos SANCAR,5,271143,Joel Luz,True,37:10,24,10/21,0/0,4/5,4,7,11,2,4,1,0,3,8,14,32.5
+414296,Campeonato da Proliga,Fase Regular 10,1,Basquete Barcelos SANCAR,8,263430,Afonso Anjo,True,18:43,13,0/0,3/6,4/5,4,1,5,1,1,3,0,0,3,3,16.5
+414296,Campeonato da Proliga,Fase Regular 10,1,Basquete Barcelos SANCAR,9,186302,Helder Ferreira,False,18:37,12,0/0,4/8,0/0,1,1,2,0,1,2,0,0,1,22,10
+414296,Campeonato da Proliga,Fase Regular 10,1,Basquete Barcelos SANCAR,14,270325,Matheus Pinto,False,17:01,2,1/6,0/2,0/0,1,2,3,2,1,0,0,1,1,18,1.5
+414296,Campeonato da Proliga,Fase Regular 10,1,Basquete Barcelos SANCAR,15,236153,Miguel Leite,False,05:41,3,0/0,1/1,0/0,0,0,0,0,0,1,0,1,0,-9,1.5
+414296,Campeonato da Proliga,Fase Regular 10,1,Basquete Barcelos SANCAR,18,247185,Enzo Dias,True,20:22,0,0/1,0/1,0/0,0,0,0,2,0,2,0,1,0,1,-2.5
+414296,Campeonato da Proliga,Fase Regular 10,1,Basquete Barcelos SANCAR,23,201240,Helder Gomes,False,21:17,17,1/1,5/5,0/0,0,2,2,2,0,5,0,3,2,8,15.5
+414296,Campeonato da Proliga,Fase Regular 10,1,Basquete Barcelos SANCAR,72,256320,Hugo Especial,False,01:29,0,0/0,0/0,0/0,0,1,1,0,0,0,0,0,0,-4,1
+414296,Campeonato da Proliga,Fase Regular 10,1,Basquete Barcelos SANCAR,96,301758,Joseph Barbosa,False,05:36,2,1/3,0/1,0/0,1,2,3,0,0,0,0,1,0,-6,2
+414296,Campeonato da Proliga,Fase Regular 10,2,Sampaense INSPECENTRO,2,262518,Markus Terry,True,35:35,37,12/14,3/6,4/4,2,1,3,4,1,3,0,0,4,0,40
+414296,Campeonato da Proliga,Fase Regular 10,2,Sampaense INSPECENTRO,3,244169,Tiago Espada,False,17:40,6,0/2,2/3,0/0,0,1,1,3,0,0,0,2,1,-1,6.5
+414296,Campeonato da Proliga,Fase Regular 10,2,Sampaense INSPECENTRO,5,322841,Demariontay Hall,True,31:52,4,2/6,0/1,0/0,2,9,11,0,0,3,0,3,1,-11,7
+414296,Campeonato da Proliga,Fase Regular 10,2,Sampaense INSPECENTRO,6,274759,Afonso Silva,False,00:49,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,2,0
+414296,Campeonato da Proliga,Fase Regular 10,2,Sampaense INSPECENTRO,7,291474,Mauro Tavares,True,26:44,6,0/0,2/7,0/0,0,2,2,1,1,4,0,3,1,-14,0
+414296,Campeonato da Proliga,Fase Regular 10,2,Sampaense INSPECENTRO,8,125893,Diogo Gonçalves,True,29:23,6,0/1,2/8,0/0,0,2,2,0,0,0,2,3,4,-15,3.5
+414296,Campeonato da Proliga,Fase Regular 10,2,Sampaense INSPECENTRO,13,323154,Hahlin Smith,False,04:40,0,0/0,0/1,0/0,0,1,1,0,0,0,0,1,0,-11,-0.5
+414296,Campeonato da Proliga,Fase Regular 10,2,Sampaense INSPECENTRO,14,287638,Modou Mboup,False,11:25,0,0/0,0/0,0/0,0,2,2,0,0,2,2,2,1,-3,1.5
+414296,Campeonato da Proliga,Fase Regular 10,2,Sampaense INSPECENTRO,95,225105,Nuno Barbosa,False,12:15,0,0/0,0/1,0/0,0,0,0,1,1,1,0,2,0,4,-1
+414296,Campeonato da Proliga,Fase Regular 10,2,Sampaense INSPECENTRO,99,281740,Denilson Tavares,True,29:37,8,3/7,0/1,2/6,0,2,2,2,4,3,2,2,4,-6,7

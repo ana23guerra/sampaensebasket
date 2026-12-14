@@ -1,0 +1,24 @@
+jogo_id,competicao,fase,ordem_equipa,equipa,numero,atleta_id,nome,titular,minutos,pontos,lancamentos_2,lancamentos_3,lances_livres,ressaltos_ofensivos,ressaltos_defensivos,ressaltos,assistencias,roubos,perdas_de_bola,desarmes,faltas_cometidas,faltas_sofridas,mais_menos,valorizacao
+414304,Campeonato da Proliga,Fase Regular 11,1,Sampaense INSPECENTRO,2,262518,Markus Terry,True,36:05,19,6/11,1/8,4/4,0,4,4,3,0,3,0,2,3,5,11.5
+414304,Campeonato da Proliga,Fase Regular 11,1,Sampaense INSPECENTRO,3,244169,Tiago Espada,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414304,Campeonato da Proliga,Fase Regular 11,1,Sampaense INSPECENTRO,5,322841,Demariontay Hall,False,14:10,2,0/3,0/0,2/2,1,3,4,0,2,4,0,2,2,-18,1.5
+414304,Campeonato da Proliga,Fase Regular 11,1,Sampaense INSPECENTRO,6,274759,Afonso Silva,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414304,Campeonato da Proliga,Fase Regular 11,1,Sampaense INSPECENTRO,7,291474,Mauro Tavares,True,32:35,14,1/1,4/8,0/1,1,7,8,4,1,2,1,1,2,6,22
+414304,Campeonato da Proliga,Fase Regular 11,1,Sampaense INSPECENTRO,8,125893,Diogo Gonçalves,True,20:58,0,0/2,0/0,0/0,0,2,2,1,2,2,0,3,1,-20,0
+414304,Campeonato da Proliga,Fase Regular 11,1,Sampaense INSPECENTRO,13,297581,Latreavin Black,False,25:14,10,5/7,0/0,0/0,0,3,3,2,0,0,0,3,1,24,12
+414304,Campeonato da Proliga,Fase Regular 11,1,Sampaense INSPECENTRO,14,287638,Modou Mboup,True,25:37,9,4/5,0/0,1/2,3,4,7,0,1,0,1,4,2,26,16.5
+414304,Campeonato da Proliga,Fase Regular 11,1,Sampaense INSPECENTRO,80,275016,Afonso Pereira,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414304,Campeonato da Proliga,Fase Regular 11,1,Sampaense INSPECENTRO,95,225105,Nuno Barbosa,False,20:15,11,4/5,1/1,0/1,0,1,1,2,0,1,0,2,2,9,11
+414304,Campeonato da Proliga,Fase Regular 11,1,Sampaense INSPECENTRO,99,281740,Denilson Tavares,True,25:06,10,3/5,1/3,1/3,1,4,5,4,1,3,1,3,3,3,12.5
+414304,Campeonato da Proliga,Fase Regular 11,2,Ginásio ANTRIX,0,247599,Humberto Ferreira,True,38:10,11,5/9,0/3,1/3,1,1,2,1,2,2,0,1,3,0,6.5
+414304,Campeonato da Proliga,Fase Regular 11,2,Ginásio ANTRIX,1,266617,Arlindo Martins,True,28:18,16,3/7,1/1,7/8,2,5,7,0,1,0,0,3,4,1,20.5
+414304,Campeonato da Proliga,Fase Regular 11,2,Ginásio ANTRIX,2,259832,Felipe Santos,False,00:14,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,1,0
+414304,Campeonato da Proliga,Fase Regular 11,2,Ginásio ANTRIX,8,126081,André Calabote,True,11:07,3,0/0,1/4,0/0,0,0,0,1,2,1,0,1,1,-3,2
+414304,Campeonato da Proliga,Fase Regular 11,2,Ginásio ANTRIX,9,232194,Miguel Ferreira,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414304,Campeonato da Proliga,Fase Regular 11,2,Ginásio ANTRIX,10,224745,João Serra,False,06:08,0,0/0,0/0,0/0,0,1,1,0,0,1,0,0,0,-20,0
+414304,Campeonato da Proliga,Fase Regular 11,2,Ginásio ANTRIX,13,272064,Cleiton Azevedo,False,11:51,0,0/0,0/1,0/0,0,1,1,0,0,0,0,1,0,-4,-0.5
+414304,Campeonato da Proliga,Fase Regular 11,2,Ginásio ANTRIX,14,297266,Thomas Quarry,True,27:22,18,3/3,2/7,6/6,1,5,6,2,0,1,0,5,3,8,19.5
+414304,Campeonato da Proliga,Fase Regular 11,2,Ginásio ANTRIX,15,314256,Maxwell Newman,True,39:37,13,5/7,0/5,3/4,2,7,9,2,2,2,0,2,5,-12,18.5
+414304,Campeonato da Proliga,Fase Regular 11,2,Ginásio ANTRIX,21,218114,Pedro Fortunato,False,28:53,4,0/2,1/5,1/2,0,2,2,5,2,4,0,2,2,-4,2
+414304,Campeonato da Proliga,Fase Regular 11,2,Ginásio ANTRIX,22,268477,Sérgio Alves,False,08:20,3,1/2,0/2,1/2,0,1,1,0,0,0,0,2,1,-2,-0.5
+414304,Campeonato da Proliga,Fase Regular 11,2,Ginásio ANTRIX,23,301799,Juscelino Ricardo,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
