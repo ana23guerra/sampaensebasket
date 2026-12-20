@@ -1,0 +1,23 @@
+jogo_id,competicao,fase,ordem_equipa,equipa,numero,atleta_id,nome,titular,minutos,pontos,lancamentos_2,lancamentos_3,lances_livres,ressaltos_ofensivos,ressaltos_defensivos,ressaltos,assistencias,roubos,perdas_de_bola,desarmes,faltas_cometidas,faltas_sofridas,mais_menos,valorizacao
+414313,Campeonato da Proliga,Fase Regular 12,1,AD Galomar,1,296585,Rodrigo Soares,True,35:34,21,6/8,1/6,6/8,2,5,7,8,5,5,0,4,7,14,29.5
+414313,Campeonato da Proliga,Fase Regular 12,1,AD Galomar,2,234502,Rodrigo Leite,False,15:06,2,1/1,0/3,0/2,0,1,1,2,1,1,1,0,1,22,1.5
+414313,Campeonato da Proliga,Fase Regular 12,1,AD Galomar,4,217855,João Mota,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414313,Campeonato da Proliga,Fase Regular 12,1,AD Galomar,6,288810,Santiago Leça,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414313,Campeonato da Proliga,Fase Regular 12,1,AD Galomar,7,292752,Ricardo Lopes,False,05:34,0,0/1,0/0,0/0,0,1,1,1,0,0,0,0,0,-5,1
+414313,Campeonato da Proliga,Fase Regular 12,1,AD Galomar,13,316696,Brennen Newsom,True,34:26,19,8/12,0/1,3/5,5,4,9,1,1,3,1,2,4,18,24.5
+414313,Campeonato da Proliga,Fase Regular 12,1,AD Galomar,17,241870,Paulo Freitas,True,24:54,0,0/2,0/2,0/0,2,1,3,3,1,3,0,1,1,-9,1
+414313,Campeonato da Proliga,Fase Regular 12,1,AD Galomar,21,264632,Helder Semedo,True,10:07,3,0/2,1/1,0/0,2,3,5,0,0,1,1,4,0,-4,5
+414313,Campeonato da Proliga,Fase Regular 12,1,AD Galomar,24,307455,Lashon Lindsey,False,34:19,18,4/5,3/6,1/2,0,7,7,5,2,0,1,1,1,16,28
+414313,Campeonato da Proliga,Fase Regular 12,1,AD Galomar,29,271931,Matias Silva,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414313,Campeonato da Proliga,Fase Regular 12,1,AD Galomar,93,322397,Prince Bile,True,40:00,28,12/23,0/5,4/5,3,3,6,3,4,2,0,3,4,13,24
+414313,Campeonato da Proliga,Fase Regular 12,2,Sampaense INSPECENTRO,2,262518,Markus Terry,True,37:31,16,3/7,0/4,10/10,0,1,1,6,1,2,0,3,7,-5,16
+414313,Campeonato da Proliga,Fase Regular 12,2,Sampaense INSPECENTRO,3,244169,Tiago Espada,False,14:54,0,0/2,0/0,0/0,2,2,4,3,2,1,0,0,1,-10,7.5
+414313,Campeonato da Proliga,Fase Regular 12,2,Sampaense INSPECENTRO,5,322841,Demariontay Hall,True,39:03,17,8/11,0/1,1/4,4,9,13,1,3,2,4,2,3,-5,31.5
+414313,Campeonato da Proliga,Fase Regular 12,2,Sampaense INSPECENTRO,6,274759,Afonso Silva,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414313,Campeonato da Proliga,Fase Regular 12,2,Sampaense INSPECENTRO,7,291474,Mauro Tavares,True,27:24,13,2/5,3/7,0/0,3,1,4,3,1,2,0,3,0,12,12
+414313,Campeonato da Proliga,Fase Regular 12,2,Sampaense INSPECENTRO,8,125893,Diogo Gonçalves,False,21:53,6,0/0,2/4,0/0,0,1,1,3,1,2,0,0,0,-13,7
+414313,Campeonato da Proliga,Fase Regular 12,2,Sampaense INSPECENTRO,13,297581,Latreavin Black,True,37:05,11,5/12,0/4,1/2,3,10,13,3,4,5,1,4,2,-7,15.5
+414313,Campeonato da Proliga,Fase Regular 12,2,Sampaense INSPECENTRO,14,287638,Modou Mboup,False,00:57,0,0/0,0/0,0/0,0,0,0,0,0,0,0,2,0,-8,-1
+414313,Campeonato da Proliga,Fase Regular 12,2,Sampaense INSPECENTRO,80,275016,Afonso Pereira,False,00:00,0,0/0,0/0,0/0,0,0,0,0,0,0,0,0,0,0,0
+414313,Campeonato da Proliga,Fase Regular 12,2,Sampaense INSPECENTRO,95,225105,Nuno Barbosa,False,03:47,0,0/1,0/2,0/0,0,0,0,0,0,1,0,0,0,-10,-4
+414313,Campeonato da Proliga,Fase Regular 12,2,Sampaense INSPECENTRO,99,281740,Denilson Tavares,True,17:26,15,5/9,1/1,2/3,1,1,2,0,2,6,0,4,2,-19,7.5
